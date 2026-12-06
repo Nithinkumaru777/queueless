@@ -90,11 +90,22 @@ export function playFlapTick() {
   }
 }
 
+let hasUserInteracted = false;
+if (typeof window !== 'undefined') {
+  const markInteracted = () => {
+    hasUserInteracted = true;
+  };
+  window.addEventListener('pointerdown', markInteracted, { once: true, passive: true });
+  window.addEventListener('keydown', markInteracted, { once: true, passive: true });
+}
+
 export function triggerTurnVibration(pattern = [140, 70, 180]) {
   try {
-    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-      navigator.vibrate(pattern);
-    }
+    if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+    const activated =
+      hasUserInteracted || Boolean(navigator.userActivation?.hasBeenActive);
+    if (!activated) return;
+    navigator.vibrate(pattern);
   } catch {
     // ignore unsupported devices
   }

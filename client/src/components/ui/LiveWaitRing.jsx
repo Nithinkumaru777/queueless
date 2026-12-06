@@ -7,6 +7,7 @@ export default function LiveWaitRing({
   initialBaseline = 10,
   status = 'waiting',
   size = 188,
+  enableVibration = true,
   children,
 }) {
   const reduceMotion = useReducedMotion();
@@ -17,6 +18,7 @@ export default function LiveWaitRing({
   const isNear = status === 'waiting' && peopleAhead <= 3;
 
   useEffect(() => {
+    if (!enableVibration) return;
     if (isServing && !vibratedServingRef.current) {
       vibratedServingRef.current = true;
       triggerTurnVibration([220, 90, 220, 90, 280]);
@@ -24,7 +26,7 @@ export default function LiveWaitRing({
       vibratedNearRef.current = true;
       triggerTurnVibration([130, 70, 130]);
     }
-  }, [isServing, isNear]);
+  }, [enableVibration, isServing, isNear]);
 
   const strokeWidth = 9;
   const radius = (size - strokeWidth * 2) / 2;

@@ -29,9 +29,9 @@ const SIZE_MAP = {
     gap: 'gap-1.5 sm:gap-2',
   },
   tv: {
-    tile: 'w-14 h-20 text-4xl sm:w-20 sm:h-28 sm:text-6xl lg:w-24 lg:h-32 lg:text-7xl',
-    sep: 'w-6 h-20 text-3xl sm:w-8 sm:h-28 lg:h-32 lg:text-5xl',
-    gap: 'gap-1.5 sm:gap-2',
+    tile: 'w-12 h-16 text-3xl sm:w-16 sm:h-24 sm:text-5xl 2xl:w-20 2xl:h-28 2xl:text-6xl',
+    sep: 'w-4 h-16 text-2xl sm:w-6 sm:h-24 sm:text-4xl 2xl:h-28 2xl:text-5xl',
+    gap: 'gap-1 sm:gap-1.5',
   },
 };
 

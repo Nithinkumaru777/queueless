@@ -285,6 +285,7 @@ export default function LandingPage() {
                         initialBaseline={10}
                         status="waiting"
                         size={136}
+                        enableVibration={false}
                       >
                         <span className="font-mono text-[10px] uppercase text-ink-muted">
                           SAMPLE SLIP
