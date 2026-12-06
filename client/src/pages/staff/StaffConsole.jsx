@@ -184,7 +184,7 @@ export default function StaffConsole() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
       {/* Staff Console Masthead */}
-      <div className="flex flex-col justify-between gap-4 border-b-2 border-ink pb-6 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-4 border-b border-line pb-6 lg:flex-row lg:items-end">
         <div>
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold uppercase tracking-stamp text-signal">
             <StethoscopeIcon className="h-4 w-4" />
@@ -198,7 +198,7 @@ export default function StaffConsole() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <span className="border border-dashed border-ink bg-paper-deep px-3 py-1.5 font-mono text-xs font-bold text-ink">
+          <span className="border border-solid border-ink bg-paper-deep px-3 py-1.5 font-mono text-xs font-bold text-ink">
             SHORTCUT: PRESS [SPACE] TO CALL NEXT
           </span>
           <MagneticButton
@@ -256,8 +256,8 @@ export default function StaffConsole() {
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left 7 Cols: Giant Now Serving + Call Next Control Deck */}
           <div className="space-y-6 lg:col-span-7">
-            <div className="perforated-bottom border-2 border-ink bg-ink p-6 text-paper-light shadow-slip-lift sm:p-8">
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-dashed border-line-dark pb-4">
+            <div className="perforated-bottom border border-line rounded-xl bg-ink p-6 text-paper-light shadow-slip-lift sm:p-8">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-solid border-line-dark pb-4">
                 <div>
                   <span className="font-mono text-xs font-bold uppercase tracking-wider text-marigold">
                     {dept.room} · SERIES {dept.prefix}
@@ -352,7 +352,7 @@ export default function StaffConsole() {
 
             {/* Today's Department Stats */}
             <div className="grid grid-cols-3 gap-3.5">
-              <div className="border-2 border-ink bg-paper-light p-4">
+              <div className="border border-line rounded-xl bg-paper-light p-4">
                 <span className="font-mono text-[10px] font-bold uppercase text-ink-muted">
                   SERVED TODAY
                 </span>
@@ -360,7 +360,7 @@ export default function StaffConsole() {
                   <CountUpNumber value={queueData?.stats?.servedToday || 0} />
                 </div>
               </div>
-              <div className="border-2 border-ink bg-paper-light p-4">
+              <div className="border border-line rounded-xl bg-paper-light p-4">
                 <span className="font-mono text-[10px] font-bold uppercase text-ink-muted">
                   AVG SERVICE PACE
                 </span>
@@ -369,7 +369,7 @@ export default function StaffConsole() {
                   <span className="font-mono text-xs text-ink-muted">min</span>
                 </div>
               </div>
-              <div className="border-2 border-ink bg-paper-light p-4">
+              <div className="border border-line rounded-xl bg-paper-light p-4">
                 <span className="font-mono text-[10px] font-bold uppercase text-ink-muted">
                   SKIPPED TODAY
                 </span>
@@ -382,8 +382,8 @@ export default function StaffConsole() {
 
           {/* Right 5 Cols: Waiting Patient Queue Ledger */}
           <div className="lg:col-span-5">
-            <div className="border-2 border-ink bg-paper-light shadow-slip">
-              <div className="flex items-center justify-between border-b-2 border-ink bg-paper-deep px-5 py-3.5">
+            <div className="border border-line rounded-xl bg-paper-light shadow-slip">
+              <div className="flex items-center justify-between border-b border-line bg-paper-deep px-5 py-3.5">
                 <h3 className="font-display-variable text-xl font-bold text-ink">
                   Waiting Queue ({waitingQueue.length})
                 </h3>
@@ -409,7 +409,7 @@ export default function StaffConsole() {
                     >
                       <div className="flex items-center gap-3.5">
                         <span
-                          className={`rounded-[2px] border border-ink px-2.5 py-1 font-mono text-sm font-extrabold ${
+                          className={`rounded-md border border-ink px-2.5 py-1 font-mono text-sm font-extrabold ${
                             idx === 0
                               ? 'bg-marigold text-ink'
                               : 'bg-paper text-ink'
@@ -435,7 +435,7 @@ export default function StaffConsole() {
 
               {/* Recently Skipped Strip */}
               {skippedQueue.length > 0 && (
-                <div className="border-t-2 border-ink bg-paper-deep/65 px-5 py-3.5">
+                <div className="border-t border-line bg-paper-deep/65 px-5 py-3.5">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-stamp text-ink-muted">
                     RECENTLY SKIPPED (ELIGIBLE FOR RECALL)
                   </span>

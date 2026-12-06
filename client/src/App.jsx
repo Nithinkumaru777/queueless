@@ -35,8 +35,6 @@ export default function App() {
 
   return (
     <SmoothScrollProvider>
-      {/* Tactile SVG Paper Noise Grain Overlay */}
-      <div className="paper-grain-overlay" aria-hidden="true" />
 
       {/* Custom Desktop Token-Pill Cursor */}
       <CustomCursor />

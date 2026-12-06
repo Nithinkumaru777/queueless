@@ -61,7 +61,7 @@ export default function LiveWaitRing({
           }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
           className={`pointer-events-none absolute inset-1 rounded-full border-2 ${
-            isServing ? 'border-signal bg-signal/10' : 'border-marigold bg-marigold/20'
+            isServing ? 'border-signal bg-signal/10' : 'border-marigold bg-marigold/10'
           }`}
         />
       )}

@@ -4,13 +4,13 @@ import { Link } from 'react-router-dom';
 
 const VARIANT_STYLES = {
   signal:
-    'bg-signal text-paper-light border-2 border-ink shadow-press hover:bg-signal-dark',
-  ink: 'bg-ink text-paper-light border-2 border-ink shadow-press hover:bg-ink-soft',
-  teal: 'bg-teal text-paper-light border-2 border-ink shadow-press hover:bg-teal-light',
+    'bg-signal text-paper-light border border-line rounded-xl shadow-press hover:bg-signal-dark',
+  ink: 'bg-ink text-paper-light border border-line rounded-xl shadow-press hover:bg-ink-soft',
+  teal: 'bg-teal text-paper-light border border-line rounded-xl shadow-press hover:bg-teal-light',
   marigold:
-    'bg-marigold text-ink border-2 border-ink shadow-press hover:bg-marigold-deep',
+    'bg-marigold text-ink border border-line rounded-xl shadow-press hover:bg-marigold-deep',
   paper:
-    'bg-paper-light text-ink border-2 border-ink shadow-press hover:bg-paper-deep',
+    'bg-paper-light text-ink border border-line rounded-xl shadow-press hover:bg-paper-deep',
   ghost:
     'bg-transparent text-ink border border-line hover:border-ink hover:bg-paper-deep/60',
   ghostDark:

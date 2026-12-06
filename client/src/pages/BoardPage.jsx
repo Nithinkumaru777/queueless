@@ -9,6 +9,7 @@ import FlapNumber from '../components/ui/FlapNumber';
 import RubberStamp from '../components/ui/RubberStamp';
 import MagneticButton from '../components/ui/MagneticButton';
 import TicketSkeleton from '../components/ui/TicketSkeleton';
+import LanguageSelect from '../components/ui/LanguageSelect';
 import {
   MedicalCrossIcon,
   SpeakerWaveIcon,
@@ -18,7 +19,7 @@ import {
 export default function BoardPage() {
   const { hospitalId } = useParams();
   const navigate = useNavigate();
-  const { t, lang, toggleLanguage } = useLanguage();
+  const { t, lang } = useLanguage();
 
   const [hospital, setHospital] = useState(null);
   const [allHospitals, setAllHospitals] = useState([]);
@@ -154,7 +155,7 @@ export default function BoardPage() {
   return (
     <div className="min-h-screen bg-ink text-paper-light flex flex-col justify-between">
       {/* Top Waiting Hall Station Header */}
-      <header className="border-b-2 border-line-dark bg-[#0D0D0C] px-4 py-4 sm:px-8">
+      <header className="border-b border-line-dark bg-ink px-4 py-4 shadow-slip sm:px-8">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <Link
@@ -167,8 +168,8 @@ export default function BoardPage() {
             </Link>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-stamp text-marigold">
-                  OPD WAITING HALL DEPARTURE BOARD · ನೇರ ಪ್ರದರ್ಶನ
+                <span className="text-xs font-semibold uppercase tracking-wider text-paper-light/70">
+                  {t('liveBoard')} · OPD
                 </span>
                 {hospital?.code && (
                   <span className="border border-line-dark bg-ink-card px-1.5 py-0.5 font-mono text-[10px] text-paper/70">
@@ -211,13 +212,7 @@ export default function BoardPage() {
               label={soundEnabled ? 'CHIME ON' : 'MUTED'}
             />
 
-            <MagneticButton
-              size="xs"
-              variant="ghostDark"
-              onClick={toggleLanguage}
-              cursorText="Language"
-              label={lang === 'en' ? 'ಕನ್ನಡ' : 'EN'}
-            />
+            <LanguageSelect tone="dark" />
 
             <MagneticButton
               size="xs"
@@ -247,7 +242,7 @@ export default function BoardPage() {
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="border-b-2 border-ink bg-marigold px-4 py-2.5 text-ink sm:px-8"
+            className="bg-marigold px-4 py-3 text-ink sm:px-8"
           >
             <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 font-sans text-sm font-extrabold sm:text-base">
@@ -288,14 +283,14 @@ export default function BoardPage() {
                 <motion.section
                   key={dept._id}
                   layout
-                  className={`flex flex-col justify-between rounded-slip border-2 p-5 sm:p-6 transition-colors ${
+                  className={`flex flex-col justify-between rounded-slip border p-5 sm:p-6 transition-colors ${
                     recentlyCalled
-                      ? 'border-marigold bg-[#221F17]'
+                      ? 'border-marigold bg-ink-card ring-2 ring-marigold'
                       : 'border-line-dark bg-ink-card'
                   }`}
                 >
                   {/* Dept Top Strip */}
-                  <div className="flex items-start justify-between gap-3 border-b border-dashed border-line-dark pb-4">
+                  <div className="flex items-start justify-between gap-3 border-b border-solid border-line-dark pb-4">
                     <div>
                       <span className="font-mono text-xs font-bold uppercase tracking-wider text-marigold">
                         {dept.room}
@@ -315,26 +310,24 @@ export default function BoardPage() {
                   {/* Giant Split-Flap Numeral */}
                   <div className="my-6 flex flex-col items-center justify-center py-2">
                     <span className="mb-2.5 font-mono text-[11px] font-bold uppercase tracking-stamp text-paper/55">
-                      {t('nowServing')} · ಈಗ ಸೇವೆಯಲ್ಲಿದೆ
+                      {t('nowServing')}
                     </span>
                     <FlapNumber
                       value={isClosed ? `${dept.prefix}----` : dept.currentLabel}
                       size="tv"
                       variant={
-                        isClosed
+                        isClosed || isPaused
                           ? 'dark'
-                          : isPaused
-                            ? 'paper'
-                            : recentlyCalled
-                              ? 'signal'
-                              : 'marigold'
+                          : recentlyCalled
+                            ? 'marigold'
+                            : 'paper'
                       }
                       soundOnFlip={soundEnabled}
                     />
                   </div>
 
                   {/* Bottom Waiting Queue Bar */}
-                  <div className="flex items-center justify-between border-t border-dashed border-line-dark pt-4 font-mono text-xs sm:text-sm">
+                  <div className="flex items-center justify-between border-t border-solid border-line-dark pt-4 font-mono text-xs sm:text-sm">
                     <div>
                       <span className="text-paper/55">{t('waiting')}: </span>
                       <strong className="text-base font-extrabold text-paper-light">
@@ -356,7 +349,7 @@ export default function BoardPage() {
       </main>
 
       {/* Bottom Corridor Instructions Footer */}
-      <footer className="border-t border-line-dark bg-[#0D0D0C] px-4 py-3 font-mono text-xs text-paper/65 sm:px-8">
+      <footer className="border-t border-line-dark bg-ink px-4 py-3 font-mono text-xs text-paper/65 sm:px-8">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-2">
           <span>
             PLEASE KEEP YOUR DIGITAL SLIP OR OPD CARD READY WHEN YOUR NUMBER FLIPS · ದಯವಿಟ್ಟು ನಿಮ್ಮ

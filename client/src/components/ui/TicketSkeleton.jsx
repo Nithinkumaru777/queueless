@@ -8,7 +8,7 @@ export default function TicketSkeleton({ lines = 3, label = 'PRINTING TOKEN SLIP
     <div
       role="status"
       aria-label={label}
-      className="relative overflow-hidden rounded-slip border-2 border-ink bg-ink p-3"
+      className="relative overflow-hidden rounded-slip border border-line rounded-xl bg-ink p-3"
     >
       {/* Thermal Printer Slot Header */}
       <div className="mb-2 flex items-center justify-between px-1">
@@ -40,7 +40,7 @@ export default function TicketSkeleton({ lines = 3, label = 'PRINTING TOKEN SLIP
         }
         className="perforated-bottom mx-1 -mt-1 bg-paper-light px-4 py-5 text-ink"
       >
-        <div className="mb-3 flex items-center justify-between border-b border-dashed border-line pb-2">
+        <div className="mb-3 flex items-center justify-between border-b border-solid border-line pb-2">
           <div className="h-3 w-24 bg-line/70" />
           <div className="h-4 w-14 border border-line bg-paper-deep" />
         </div>

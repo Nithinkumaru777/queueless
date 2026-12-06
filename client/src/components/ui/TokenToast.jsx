@@ -66,7 +66,7 @@ function SlipToastCard({ toastObj, tone, stamp, title, subtitle }) {
           className={`perforated-bottom pointer-events-auto relative w-full max-w-sm border-2 px-4 py-3.5 shadow-slip-lift ${toneStyles[tone] || toneStyles.ink}`}
         >
           {/* Top printer slot bar */}
-          <div className="mb-2 flex items-center justify-between border-b border-dashed border-line pb-1.5">
+          <div className="mb-2 flex items-center justify-between border-b border-solid border-line pb-1.5">
             <span
               className={`inline-block border px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-stamp ${stampStyles[tone]}`}
             >

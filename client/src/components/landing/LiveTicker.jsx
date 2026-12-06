@@ -29,7 +29,7 @@ export default function LiveTicker({ hospitals = [] }) {
   return (
     <div
       aria-label="Live Bangalore hospital OPD counter ticker"
-      className="overflow-hidden border-b-2 border-ink bg-ink py-2 text-paper-light"
+      className="overflow-hidden border-b border-line bg-ink py-2 text-paper-light"
     >
       <div className="flex w-max animate-marquee items-center gap-8 hover:[animation-play-state:paused]">
         {loopItems.map((item, idx) => (
@@ -53,7 +53,7 @@ export default function LiveTicker({ hospitals = [] }) {
             <span className="font-mono text-[11px] uppercase tracking-wider text-paper/70">
               {t('nowServing')}
             </span>
-            <span className="rounded-[2px] border border-line-dark bg-ink-card px-1.5 py-0.5 font-mono text-xs font-extrabold text-marigold">
+            <span className="rounded-md border border-line-dark bg-ink-card px-1.5 py-0.5 font-mono text-xs font-extrabold text-marigold">
               {item.currentLabel}
             </span>
             <span className="font-mono text-[11px] text-paper/55">

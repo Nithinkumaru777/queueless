@@ -34,20 +34,21 @@ export default {
       },
     },
     fontFamily: {
-      display: ['"Fraunces"', 'Georgia', 'serif'],
-      sans: ['"Satoshi"', '"Noto Sans Kannada"', 'sans-serif'],
-      mono: ['"JetBrains Mono"', 'monospace'],
-      kannada: ['"Noto Sans Kannada"', '"Satoshi"', 'sans-serif'],
+      display: ['"Plus Jakarta Sans"', '"Noto Sans Kannada"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+      sans: ['"Plus Jakarta Sans"', '"Noto Sans Kannada"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+      // Token numbers and timestamps: same clinical sans with tabular figures (see index.css).
+      mono: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+      kannada: ['"Noto Sans Kannada"', '"Noto Sans Devanagari"', '"Plus Jakarta Sans"', 'sans-serif'],
     },
     extend: {
       boxShadow: {
-        slip: '0 2px 0 0 rgb(var(--color-ink) / 0.12)',
-        'slip-lift': '0 10px 24px -8px rgb(var(--color-ink) / 0.18), 0 2px 0 0 rgb(var(--color-ink) / 0.14)',
-        press: '0 1px 0 0 rgb(var(--color-ink) / 0.9)',
+        slip: '0 1px 2px rgb(var(--color-ink) / 0.06), 0 1px 3px rgb(var(--color-ink) / 0.08)',
+        'slip-lift': '0 12px 28px -10px rgb(var(--color-ink) / 0.18), 0 2px 6px rgb(var(--color-ink) / 0.06)',
+        press: '0 1px 2px rgb(var(--color-ink) / 0.12)',
         stamp: 'inset 0 0 0 2px currentColor',
       },
       borderRadius: {
-        slip: '3px',
+        slip: '12px',
       },
       letterSpacing: {
         board: '0.14em',

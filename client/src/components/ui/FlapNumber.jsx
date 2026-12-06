@@ -111,7 +111,7 @@ function FlapTile({ char, index, sizeCfg, variantCfg, reduceMotion, soundOnFlip 
     return (
       <span
         aria-hidden="true"
-        className={`relative inline-flex items-center justify-center rounded-[2px] border font-mono font-extrabold leading-none ${sizeCfg.tile} ${variantCfg.box}`}
+        className={`relative inline-flex items-center justify-center rounded-md border font-mono font-extrabold leading-none ${sizeCfg.tile} ${variantCfg.box}`}
       >
         {displayChar}
       </span>
@@ -121,7 +121,7 @@ function FlapTile({ char, index, sizeCfg, variantCfg, reduceMotion, soundOnFlip 
   return (
     <span
       aria-hidden="true"
-      className={`flap-perspective relative inline-flex select-none items-center justify-center overflow-hidden rounded-[3px] border font-mono font-extrabold leading-none shadow-press ${sizeCfg.tile} ${variantCfg.box}`}
+      className={`flap-perspective relative inline-flex select-none items-center justify-center overflow-hidden rounded-lg border font-mono font-extrabold leading-none shadow-press ${sizeCfg.tile} ${variantCfg.box}`}
     >
       {/* Static base character */}
       <span className="relative z-0">{displayChar}</span>

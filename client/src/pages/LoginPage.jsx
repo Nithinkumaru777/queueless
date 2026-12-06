@@ -118,7 +118,7 @@ export default function LoginPage() {
             </div>
 
             {redirectHint && (
-              <div className="mt-4 border-l-4 border-marigold bg-marigold/20 px-3.5 py-2.5 font-sans text-xs font-bold text-ink">
+              <div className="mt-4 border-l-4 border-marigold bg-marigold/10 px-3.5 py-2.5 font-sans text-xs font-bold text-ink">
                 {redirectHint}
               </div>
             )}
@@ -176,7 +176,7 @@ export default function LoginPage() {
 
         {/* Right 5 Cols: One-Tap Demo Role Stamps */}
         <aside className="lg:col-span-5">
-          <div className="border-2 border-ink bg-paper-deep p-6 shadow-slip">
+          <div className="border border-line rounded-xl bg-paper-deep p-6 shadow-slip">
             <span className="inline-block border border-ink bg-marigold px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-stamp text-ink">
               INSTANT EVALUATOR ACCESS
             </span>
@@ -195,7 +195,7 @@ export default function LoginPage() {
               {DEMO_ACCOUNTS.map((acc) => (
                 <div
                   key={acc.email}
-                  className="flex items-center justify-between gap-3 border-2 border-ink bg-paper-light p-3.5"
+                  className="flex items-center justify-between gap-3 border border-line rounded-xl bg-paper-light p-3.5"
                 >
                   <div className="min-w-0">
                     <p className="font-sans text-sm font-extrabold text-ink">{acc.role}</p>

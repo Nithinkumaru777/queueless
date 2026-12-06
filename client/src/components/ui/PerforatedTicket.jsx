@@ -14,10 +14,10 @@ export default function PerforatedTicket({
 
   const bgClass =
     tone === 'marigold'
-      ? 'bg-marigold/20 border-ink'
+      ? 'bg-paper-light text-ink border-marigold ring-4 ring-marigold/20'
       : tone === 'dark'
         ? 'bg-ink text-paper-light border-line-dark'
-        : 'bg-paper-light text-ink border-ink';
+        : 'bg-paper-light text-ink border-line';
 
   return (
     <motion.article
@@ -39,10 +39,10 @@ export default function PerforatedTicket({
         duration: printing ? 0.68 : 0.38,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`perforated-top perforated-bottom relative border-2 shadow-slip-lift ${bgClass} ${className}`}
+      className={`relative overflow-hidden rounded-2xl border shadow-slip-lift ${bgClass} ${className}`}
     >
       {/* Top Carbon Header Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-line px-5 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-solid border-line px-5 py-2.5">
         <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
           {headerLeft}
         </span>

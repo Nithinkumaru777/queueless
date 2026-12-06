@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth, getDashboardPathForRole } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import MagneticButton from '../ui/MagneticButton';
+import LanguageSelect from '../ui/LanguageSelect';
 import {
   MedicalCrossIcon,
   HospitalBuildingIcon,
@@ -14,7 +15,7 @@ import { IS_MOCK_MODE } from '../../services/api';
 
 export default function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
-  const { lang, toggleLanguage, t } = useLanguage();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -38,14 +39,14 @@ export default function Navbar() {
         : t('patientDesk');
 
   const navItemClass = ({ isActive }) =>
-    `inline-flex items-center gap-1.5 px-2.5 py-1.5 font-sans text-sm font-bold transition-colors ${
+    `inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 font-sans text-sm font-semibold transition-colors ${
       isActive
         ? 'text-signal border-b-2 border-signal'
         : 'text-ink-soft hover:text-ink'
     }`;
 
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-ink bg-paper/95 backdrop-blur-[2px]">
+    <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-[2px]">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         {/* Brand Masthead */}
         <Link
@@ -54,16 +55,13 @@ export default function Navbar() {
           className="group flex items-center gap-3"
           onClick={() => setMobileOpen(false)}
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-slip border-2 border-ink bg-signal text-paper-light shadow-press transition-transform group-hover:-rotate-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-slip border border-line rounded-xl bg-signal text-paper-light shadow-press transition-transform group-hover:-rotate-3">
             <MedicalCrossIcon className="h-5 w-5" />
           </span>
           <div className="leading-none">
             <div className="flex items-center gap-2">
               <span className="font-display-variable text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
                 QueueLess
-              </span>
-              <span className="hidden rounded-[2px] border border-ink bg-marigold px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-ink sm:inline-block">
-                BLR · OPD
               </span>
             </div>
             <p className="mt-0.5 font-kannada text-[11px] font-medium text-ink-muted">
@@ -103,23 +101,14 @@ export default function Navbar() {
           {IS_MOCK_MODE && (
             <span
               title="Running with in-memory Bangalore hospital mock data"
-              className="hidden lg:inline-flex items-center gap-1.5 border border-dashed border-teal bg-teal/10 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-teal"
+              className="hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-solid border-teal bg-teal/10 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-teal"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-teal" />
               SIMULATED LIVE
             </span>
           )}
 
-          {/* EN / ಕನ್ನಡ Bilingual Switch */}
-          <MagneticButton
-            size="xs"
-            variant="paper"
-            onClick={toggleLanguage}
-            cursorText={lang === 'en' ? 'ಕನ್ನಡ' : 'English'}
-            ariaLabel="Toggle English and Kannada labels"
-            label={lang === 'en' ? 'EN · ಕನ್ನಡ' : 'ಕನ್ನಡ · EN'}
-            className="font-kannada"
-          />
+          <LanguageSelect />
 
           {isAuthenticated && user ? (
             <div className="hidden sm:flex items-center gap-2">
@@ -163,7 +152,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-slip border-2 border-ink bg-paper-light font-mono text-xs font-bold md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-slip border border-line rounded-xl bg-paper-light font-mono text-xs font-bold md:hidden"
           >
             {mobileOpen ? '✕' : '≡'}
           </button>
@@ -178,7 +167,7 @@ export default function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.24 }}
-            className="overflow-hidden border-t-2 border-dashed border-ink bg-paper-light md:hidden"
+            className="overflow-hidden border-t-2 border-solid border-ink bg-paper-light md:hidden"
           >
             <div className="flex flex-col gap-2 px-4 py-4">
               <Link
@@ -213,7 +202,7 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="mt-1 w-full rounded-slip border-2 border-ink bg-paper-deep py-2 font-mono text-xs font-bold uppercase tracking-wider text-signal"
+                    className="mt-1 w-full rounded-slip border border-line rounded-xl bg-paper-deep py-2 font-mono text-xs font-bold uppercase tracking-wider text-signal"
                   >
                     {t('logout')}
                   </button>
@@ -223,14 +212,14 @@ export default function Navbar() {
                   <Link
                     to="/login"
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-slip border-2 border-ink bg-paper py-2.5 text-center font-sans text-sm font-bold"
+                    className="rounded-slip border border-line rounded-xl bg-paper py-2.5 text-center font-sans text-sm font-bold"
                   >
                     {t('login')}
                   </Link>
                   <Link
                     to="/register"
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-slip border-2 border-ink bg-signal py-2.5 text-center font-sans text-sm font-bold text-paper-light"
+                    className="rounded-slip border border-line rounded-xl bg-signal py-2.5 text-center font-sans text-sm font-bold text-paper-light"
                   >
                     {t('register')}
                   </Link>

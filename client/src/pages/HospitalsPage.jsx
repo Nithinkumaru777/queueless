@@ -128,7 +128,7 @@ export default function HospitalsPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
       {/* Masthead */}
-      <div className="border-b-2 border-ink pb-8">
+      <div className="border-b border-line pb-8">
         <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold uppercase tracking-stamp text-teal">
           <HospitalBuildingIcon className="h-4 w-4" />
           <span>BENGALURU GOVERNMENT HOSPITALS · LIVE OPD DIRECTORY</span>
@@ -147,7 +147,7 @@ export default function HospitalsPage() {
             <label htmlFor="hospital-search" className="sr-only">
               Search hospitals or departments
             </label>
-            <div className="flex items-center border-2 border-ink bg-paper-light px-3.5 py-2.5 shadow-slip">
+            <div className="flex items-center border border-line rounded-xl bg-paper-light px-3.5 py-2.5 shadow-slip">
               <span className="mr-2 font-mono text-xs font-bold text-ink-muted">[FIND]</span>
               <input
                 id="hospital-search"
@@ -203,7 +203,7 @@ export default function HospitalsPage() {
           <TicketSkeleton lines={5} label="SYNCING OPD COUNTERS" />
         </div>
       ) : filteredHospitals.length === 0 ? (
-        <div className="mt-12 border-2 border-dashed border-ink bg-paper-light p-10 text-center">
+        <div className="mt-12 border-2 border-solid border-ink bg-paper-light p-10 text-center">
           <p className="font-display-variable text-2xl font-bold text-ink">
             No hospital counter matched “{search || selectedArea}”.
           </p>
@@ -231,10 +231,10 @@ export default function HospitalsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: hIdx * 0.06, duration: 0.36 }}
               aria-labelledby={`hosp-title-${hospital._id}`}
-              className="perforated-bottom border-2 border-ink bg-paper-light shadow-slip-lift"
+              className="perforated-bottom border border-line rounded-xl bg-paper-light shadow-slip-lift"
             >
               {/* Hospital Header Band */}
-              <div className="flex flex-col justify-between gap-4 border-b-2 border-ink bg-paper-deep/75 px-5 py-4 sm:flex-row sm:items-center sm:px-7">
+              <div className="flex flex-col justify-between gap-4 border-b border-line bg-paper-deep/75 px-5 py-4 sm:flex-row sm:items-center sm:px-7">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="border border-ink bg-marigold px-2 py-0.5 font-mono text-[11px] font-bold uppercase text-ink">
@@ -290,7 +290,7 @@ export default function HospitalsPage() {
                           <RubberStamp status={dept.status} size="xs" />
                         </div>
 
-                        <div className="mt-4 flex items-end justify-between border-y border-dashed border-line py-3">
+                        <div className="mt-4 flex items-end justify-between border-y border-solid border-line py-3">
                           <div>
                             <span className="block font-mono text-[10px] uppercase text-ink-muted">
                               {t('nowServing')}

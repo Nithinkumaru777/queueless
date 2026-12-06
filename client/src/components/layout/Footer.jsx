@@ -16,7 +16,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="mt-20 border-t-2 border-ink bg-ink text-paper-light">
+    <footer className="mt-20 border-t border-line bg-ink text-paper-light">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Col 1: Civic Identity */}
@@ -140,7 +140,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-dashed border-line-dark pt-6 font-mono text-xs text-paper/55 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-solid border-line-dark pt-6 font-mono text-xs text-paper/55 sm:flex-row sm:items-center">
           <span>FORM OPD-BLR-2026 · BACKEND DEVELOPMENT CIA-3 PROJECT</span>
           <span>सत्यमेव जयते · ಸಾರ್ವಜನಿಕ ಆರೋಗ್ಯ ಸೇವೆ · BENGALURU</span>
         </div>

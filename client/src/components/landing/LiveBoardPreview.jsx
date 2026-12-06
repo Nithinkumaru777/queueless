@@ -19,7 +19,7 @@ export default function LiveBoardPreview({ hospitals = [] }) {
       aria-labelledby="departure-board-heading"
       className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24"
     >
-      <div className="flex flex-col justify-between gap-6 border-b-2 border-ink pb-6 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-6 border-b border-line pb-6 lg:flex-row lg:items-end">
         <div>
           <span className="font-mono text-xs font-bold uppercase tracking-stamp text-teal">
             RAILWAY-STYLE OPD DEPARTURE BOARD · LIVE FEED
@@ -73,8 +73,8 @@ export default function LiveBoardPreview({ hospitals = [] }) {
       </div>
 
       {/* Split-Flap Station Board Frame */}
-      <div className="mt-6 rounded-slip border-2 border-ink bg-ink p-4 text-paper-light shadow-slip-lift sm:p-7">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-line-dark pb-4">
+      <div className="mt-6 rounded-slip border border-line rounded-xl bg-ink p-4 text-paper-light shadow-slip-lift sm:p-7">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-solid border-line-dark pb-4">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-stamp text-marigold">
               {activeHospital.code} · {activeHospital.area.toUpperCase()}, BENGALURU

@@ -195,7 +195,7 @@ export default function PatientDashboard() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
       {/* Patient Counter Header */}
-      <div className="flex flex-col justify-between gap-5 border-b-2 border-ink pb-6 md:flex-row md:items-end">
+      <div className="flex flex-col justify-between gap-5 border-b border-line pb-6 md:flex-row md:items-end">
         <div>
           <span className="font-mono text-xs font-bold uppercase tracking-stamp text-teal">
             CITIZEN OPD COUNTER · {user?.name?.toUpperCase()}
@@ -233,7 +233,7 @@ export default function PatientDashboard() {
       </div>
 
       {/* Commute Threshold Bar */}
-      <div className="mt-6 flex flex-col justify-between gap-4 border-2 border-ink bg-paper-deep/75 px-4 py-3.5 sm:flex-row sm:items-center sm:px-6">
+      <div className="mt-6 flex flex-col justify-between gap-4 border border-line rounded-xl bg-paper-deep/75 px-4 py-3.5 sm:flex-row sm:items-center sm:px-6">
         <div className="flex items-center gap-3">
           <ClockTickIcon className="h-5 w-5 shrink-0 text-teal" />
           <div>
@@ -242,7 +242,7 @@ export default function PatientDashboard() {
               <span className="font-mono text-signal">{travelMins} mins</span>
             </p>
             <p className="font-sans text-xs text-ink-soft">
-              We trigger the marigold “Leave Home Now” banner when your estimated wait drops to or
+              We trigger the green “Leave Home Now” banner when your estimated wait drops to or
               below your commute window.
             </p>
           </div>
@@ -273,7 +273,7 @@ export default function PatientDashboard() {
           {activeTab === 'active' && (
             <div className="space-y-8">
               {activeTokens.length === 0 ? (
-                <div className="border-2 border-dashed border-ink bg-paper-light p-10 text-center">
+                <div className="border-2 border-solid border-ink bg-paper-light p-10 text-center">
                   <h2 className="font-display-variable text-2xl font-bold text-ink">
                     You have no active OPD slip right now.
                   </h2>
@@ -307,7 +307,7 @@ export default function PatientDashboard() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0 }}
                             role="alert"
-                            className={`flex flex-wrap items-center justify-between gap-3 border-2 border-ink px-5 py-3.5 shadow-press ${
+                            className={`flex flex-wrap items-center justify-between gap-3 border border-line rounded-xl px-5 py-3.5 shadow-press ${
                               isServing
                                 ? 'bg-signal text-paper-light'
                                 : 'bg-marigold text-ink'
@@ -370,7 +370,7 @@ export default function PatientDashboard() {
                         }
                       >
                         {/* Hospital + Department + Status Stamp */}
-                        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-dashed border-line pb-5">
+                        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-solid border-line pb-5">
                           <div>
                             <p className="font-mono text-xs font-bold uppercase tracking-wider text-teal">
                               {lang === 'kn' && tk.hospital?.nameKn
@@ -421,7 +421,7 @@ export default function PatientDashboard() {
                             <div className="mt-4 flex flex-wrap items-center gap-4 font-mono text-xs">
                               <div>
                                 <span className="text-ink-muted">{t('nowServing')}: </span>
-                                <strong className="rounded-[2px] bg-ink px-2 py-0.5 text-marigold">
+                                <strong className="rounded-md bg-ink px-2 py-0.5 text-marigold">
                                   {tk.department?.currentLabel || '—'}
                                 </strong>
                               </div>
@@ -435,7 +435,7 @@ export default function PatientDashboard() {
                           </div>
 
                           {/* Col 2: People Ahead + ETA Split Tiles */}
-                          <div className="grid grid-cols-2 gap-4 border-y border-dashed border-line py-4 lg:col-span-4 lg:border-x lg:border-y-0 lg:px-5 lg:py-2">
+                          <div className="grid grid-cols-2 gap-4 border-y border-solid border-line py-4 lg:col-span-4 lg:border-x lg:border-y-0 lg:px-5 lg:py-2">
                             <div>
                               <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted">
                                 {t('peopleAhead')}
@@ -504,7 +504,7 @@ export default function PatientDashboard() {
           {activeTab === 'book' && (
             <div className="mx-auto max-w-4xl">
               {/* Stepper Indicator */}
-              <div className="mb-6 grid grid-cols-3 gap-2 border-2 border-ink bg-paper-light p-2">
+              <div className="mb-6 grid grid-cols-3 gap-2 border border-line rounded-xl bg-paper-light p-2">
                 {[
                   { n: 1, label: '01 · Hospital' },
                   { n: 2, label: '02 · Department' },
@@ -549,7 +549,7 @@ export default function PatientDashboard() {
                         }}
                         className={`flex flex-col justify-between border-2 p-4 text-left transition-all ${
                           selectedHospId === h._id
-                            ? 'border-ink bg-marigold/25 shadow-press'
+                            ? 'border-ink bg-marigold/10 shadow-press'
                             : 'border-ink bg-paper-light hover:bg-paper-deep/65'
                         }`}
                       >
@@ -565,7 +565,7 @@ export default function PatientDashboard() {
                           </h3>
                           <p className="mt-1 font-sans text-xs text-ink-soft">{h.address}</p>
                         </div>
-                        <div className="mt-4 flex items-center justify-between border-t border-dashed border-line pt-2.5 font-mono text-xs">
+                        <div className="mt-4 flex items-center justify-between border-t border-solid border-line pt-2.5 font-mono text-xs">
                           <span className="text-teal font-bold">
                             {(h.departments || []).filter((d) => d.status !== 'closed').length}{' '}
                             Active Wings
@@ -638,7 +638,7 @@ export default function PatientDashboard() {
                             />
                           </div>
 
-                          <div className="mt-4 flex items-end justify-between border-t border-dashed border-line pt-3 font-mono text-xs">
+                          <div className="mt-4 flex items-end justify-between border-t border-solid border-line pt-3 font-mono text-xs">
                             <div>
                               <span className="text-ink-muted">Serving: </span>
                               <strong className="text-ink">{d.currentLabel}</strong>
@@ -707,7 +707,7 @@ export default function PatientDashboard() {
                       </p>
                     </div>
 
-                    <div className="border-2 border-dashed border-ink bg-paper p-4 text-center sm:col-span-5">
+                    <div className="border-2 border-solid border-ink bg-paper p-4 text-center sm:col-span-5">
                       <span className="font-mono text-[10px] font-bold uppercase tracking-stamp text-ink-muted">
                         NEXT ISSUED SLIP ESTIMATE
                       </span>
@@ -734,7 +734,7 @@ export default function PatientDashboard() {
           {activeTab === 'history' && (
             <div className="space-y-3">
               {historyTokens.length === 0 ? (
-                <div className="border-2 border-dashed border-ink bg-paper-light p-8 text-center font-sans text-sm text-ink-soft">
+                <div className="border-2 border-solid border-ink bg-paper-light p-8 text-center font-sans text-sm text-ink-soft">
                   No past OPD token slips recorded yet.
                 </div>
               ) : (
@@ -744,7 +744,7 @@ export default function PatientDashboard() {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: idx * 0.05 }}
-                    className="flex flex-col justify-between gap-4 border-2 border-ink bg-paper-light px-5 py-4 sm:flex-row sm:items-center"
+                    className="flex flex-col justify-between gap-4 border border-line rounded-xl bg-paper-light px-5 py-4 sm:flex-row sm:items-center"
                   >
                     <div className="flex items-center gap-4">
                       <FlapNumber value={tk.label} size="sm" variant="paper" />

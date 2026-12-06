@@ -24,8 +24,8 @@ import { HospitalBuildingIcon, TicketSlipIcon } from '../../components/ui/Animat
 function SlipChartTooltip({ active, payload, label }) {
   if (!active || !payload || payload.length === 0) return null;
   return (
-    <div className="border-2 border-ink bg-paper-light px-3.5 py-2.5 font-mono text-xs shadow-slip">
-      <p className="mb-1 border-b border-dashed border-line pb-1 font-bold text-ink">
+    <div className="border border-line rounded-xl bg-paper-light px-3.5 py-2.5 font-mono text-xs shadow-slip">
+      <p className="mb-1 border-b border-solid border-line pb-1 font-bold text-ink">
         {label}
       </p>
       {payload.map((entry) => (
@@ -239,7 +239,7 @@ export default function AdminDashboard() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
       {/* Admin Masthead */}
-      <div className="flex flex-col justify-between gap-4 border-b-2 border-ink pb-6 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-4 border-b border-line pb-6 lg:flex-row lg:items-end">
         <div>
           <span className="font-mono text-xs font-bold uppercase tracking-stamp text-signal">
             CIVIC HEALTH DIRECTORATE · ADMIN LEDGER
@@ -279,7 +279,7 @@ export default function AdminDashboard() {
             <div className="space-y-8">
               {/* Stat Count-Up Tiles */}
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-                <div className="border-2 border-ink bg-paper-light p-4 shadow-slip">
+                <div className="border border-line rounded-xl bg-paper-light p-4 shadow-slip">
                   <span className="font-mono text-[10px] font-bold uppercase text-ink-muted">
                     TOKENS TODAY
                   </span>
@@ -287,7 +287,7 @@ export default function AdminDashboard() {
                     <CountUpNumber value={stats.totals.totalTokensToday} />
                   </div>
                 </div>
-                <div className="border-2 border-ink bg-paper-light p-4 shadow-slip">
+                <div className="border border-line rounded-xl bg-paper-light p-4 shadow-slip">
                   <span className="font-mono text-[10px] font-bold uppercase text-ink-muted">
                     SERVED TODAY
                   </span>
@@ -295,7 +295,7 @@ export default function AdminDashboard() {
                     <CountUpNumber value={stats.totals.servedToday} />
                   </div>
                 </div>
-                <div className="border-2 border-ink bg-paper-light p-4 shadow-slip">
+                <div className="border border-line rounded-xl bg-paper-light p-4 shadow-slip">
                   <span className="font-mono text-[10px] font-bold uppercase text-ink-muted">
                     ACTIVE WAITING
                   </span>
@@ -303,7 +303,7 @@ export default function AdminDashboard() {
                     <CountUpNumber value={stats.totals.activeWaiting} />
                   </div>
                 </div>
-                <div className="border-2 border-ink bg-paper-light p-4 shadow-slip">
+                <div className="border border-line rounded-xl bg-paper-light p-4 shadow-slip">
                   <span className="font-mono text-[10px] font-bold uppercase text-ink-muted">
                     AVG WAIT PER WING
                   </span>
@@ -311,7 +311,7 @@ export default function AdminDashboard() {
                     <CountUpNumber value={stats.totals.avgWaitMins} suffix="m" />
                   </div>
                 </div>
-                <div className="col-span-2 border-2 border-ink bg-marigold/30 p-4 shadow-slip lg:col-span-1">
+                <div className="col-span-2 border border-line rounded-xl bg-marigold/10 p-4 shadow-slip lg:col-span-1">
                   <span className="font-mono text-[10px] font-bold uppercase text-ink">
                     OPEN COUNTERS
                   </span>
@@ -324,7 +324,7 @@ export default function AdminDashboard() {
               {/* Charts Row 1: Tokens per Hour + Avg Wait per Hospital */}
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                 {/* Chart 1: Tokens per Hour Today */}
-                <section className="border-2 border-ink bg-paper-light p-5 shadow-slip">
+                <section className="border border-line rounded-xl bg-paper-light p-5 shadow-slip">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-stamp text-teal">
                     HOURLY OPD DISPATCH · TODAY
                   </span>
@@ -370,7 +370,7 @@ export default function AdminDashboard() {
                 </section>
 
                 {/* Chart 2: Avg Wait per Hospital */}
-                <section className="border-2 border-ink bg-paper-light p-5 shadow-slip">
+                <section className="border border-line rounded-xl bg-paper-light p-5 shadow-slip">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-stamp text-signal">
                     HOSPITAL WAIT COMPARISON · MINUTES
                   </span>
@@ -408,7 +408,7 @@ export default function AdminDashboard() {
               </div>
 
               {/* Chart 3: Department Load Across City */}
-              <section className="border-2 border-ink bg-paper-light p-5 shadow-slip">
+              <section className="border border-line rounded-xl bg-paper-light p-5 shadow-slip">
                 <span className="font-mono text-[10px] font-bold uppercase tracking-stamp text-ink-muted">
                   SPECIALTY DEMAND LEDGER
                 </span>
@@ -458,7 +458,7 @@ export default function AdminDashboard() {
               <div className="lg:col-span-5">
                 <form
                   onSubmit={handleSaveHospital}
-                  className="border-2 border-ink bg-paper-light p-6 shadow-slip"
+                  className="border border-line rounded-xl bg-paper-light p-6 shadow-slip"
                 >
                   <div className="mb-4 flex items-center justify-between">
                     <h2 className="font-display-variable text-2xl font-bold text-ink">
@@ -534,7 +534,7 @@ export default function AdminDashboard() {
                 {hospitals.map((h) => (
                   <div
                     key={h._id}
-                    className="flex flex-col justify-between gap-4 border-2 border-ink bg-paper-light p-5 sm:flex-row sm:items-center"
+                    className="flex flex-col justify-between gap-4 border border-line rounded-xl bg-paper-light p-5 sm:flex-row sm:items-center"
                   >
                     <div>
                       <div className="flex items-center gap-2">
@@ -576,7 +576,7 @@ export default function AdminDashboard() {
           {tab === 'departments' && (
             <div className="space-y-6">
               {/* Hospital Selector Strip */}
-              <div className="flex flex-wrap items-center gap-2 border-2 border-ink bg-paper-deep p-3.5">
+              <div className="flex flex-wrap items-center gap-2 border border-line rounded-xl bg-paper-deep p-3.5">
                 <span className="font-mono text-xs font-bold uppercase text-ink">
                   MANAGING WINGS FOR:
                 </span>
@@ -604,7 +604,7 @@ export default function AdminDashboard() {
                 <div className="lg:col-span-5">
                   <form
                     onSubmit={handleSaveDepartment}
-                    className="border-2 border-ink bg-paper-light p-6 shadow-slip"
+                    className="border border-line rounded-xl bg-paper-light p-6 shadow-slip"
                   >
                     <div className="mb-4 flex items-center justify-between">
                       <h2 className="font-display-variable text-2xl font-bold text-ink">
@@ -701,7 +701,7 @@ export default function AdminDashboard() {
                   {(selectedHospitalObj?.departments || []).map((d) => (
                     <div
                       key={d._id}
-                      className="flex flex-col justify-between gap-3 border-2 border-ink bg-paper-light p-4 sm:flex-row sm:items-center"
+                      className="flex flex-col justify-between gap-3 border border-line rounded-xl bg-paper-light p-4 sm:flex-row sm:items-center"
                     >
                       <div>
                         <div className="flex items-center gap-2">
@@ -748,7 +748,7 @@ export default function AdminDashboard() {
               <div className="lg:col-span-5">
                 <form
                   onSubmit={handleCreateStaff}
-                  className="border-2 border-ink bg-paper-light p-6 shadow-slip"
+                  className="border border-line rounded-xl bg-paper-light p-6 shadow-slip"
                 >
                   <span className="font-mono text-[10px] font-bold uppercase tracking-stamp text-teal">
                     STAFF CREDENTIAL DISPATCH
@@ -826,7 +826,7 @@ export default function AdminDashboard() {
                   return (
                     <div
                       key={u._id}
-                      className="flex flex-col justify-between gap-3 border-2 border-ink bg-paper-light p-4 sm:flex-row sm:items-center"
+                      className="flex flex-col justify-between gap-3 border border-line rounded-xl bg-paper-light p-4 sm:flex-row sm:items-center"
                     >
                       <div>
                         <div className="flex flex-wrap items-center gap-2">

@@ -1,80 +1,43 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { useLanguage } from '../../context/LanguageContext';
 
+// Solid status pills: readable on white cards and on the navy TV board alike.
+// `key` is the translation key in utils/translations.js.
 const STATUS_CONFIG = {
-  serving: {
-    text: 'NOW SERVING',
-    color: 'text-signal border-signal bg-signal/10',
-    rotate: -3.5,
-  },
-  waiting: {
-    text: 'IN QUEUE',
-    color: 'text-teal border-teal bg-teal/10',
-    rotate: -2,
-  },
-  done: {
-    text: 'DONE',
-    color: 'text-teal border-teal bg-teal/10',
-    rotate: -4,
-  },
-  skipped: {
-    text: 'SKIPPED',
-    color: 'text-marigold-deep border-marigold-deep bg-marigold/20',
-    rotate: 3,
-  },
-  cancelled: {
-    text: 'CANCELLED',
-    color: 'text-ink-muted border-ink-muted bg-line/40',
-    rotate: 2.5,
-  },
-  open: {
-    text: 'COUNTER OPEN',
-    color: 'text-teal border-teal bg-teal/10',
-    rotate: -1.5,
-  },
-  paused: {
-    text: 'PAUSED',
-    color: 'text-marigold-deep border-marigold-deep bg-marigold/25',
-    rotate: 2,
-  },
-  closed: {
-    text: 'CLOSED',
-    color: 'text-ink-muted border-ink-muted bg-line/35',
-    rotate: -2,
-  },
-  near: {
-    text: 'YOUR TURN NEAR',
-    color: 'text-ink border-ink bg-marigold',
-    rotate: -2.5,
-  },
+  serving: { key: 'serving', color: 'bg-signal text-paper-light' },
+  waiting: { key: 'waitingStamp', color: 'bg-teal text-paper-light' },
+  done: { key: 'done', color: 'bg-marigold-deep text-paper-light' },
+  skipped: { key: 'skipped', color: 'bg-ink-muted text-paper-light' },
+  cancelled: { key: 'cancelled', color: 'bg-line text-ink-soft' },
+  open: { key: 'open', color: 'bg-marigold-deep text-paper-light' },
+  paused: { key: 'paused', color: 'bg-ink-muted text-paper-light' },
+  closed: { key: 'closed', color: 'bg-line text-ink-soft' },
+  near: { key: 'nearStamp', color: 'bg-marigold text-ink' },
 };
 
-export default function RubberStamp({
-  status = 'waiting',
-  label,
-  size = 'sm',
-  className = '',
-}) {
+export default function RubberStamp({ status = 'waiting', label, size = 'sm', className = '' }) {
   const reduceMotion = useReducedMotion();
+  const { t } = useLanguage();
   const cfg = STATUS_CONFIG[status] || STATUS_CONFIG.waiting;
-  const text = label || cfg.text;
+  const text = label || t(cfg.key);
 
   const sizeClass =
     size === 'lg'
-      ? 'text-xs sm:text-sm px-3 py-1 border-[2.5px]'
+      ? 'text-xs sm:text-sm px-3 py-1'
       : size === 'xs'
-        ? 'text-[9px] px-1.5 py-0.5 border'
-        : 'text-[10px] sm:text-[11px] px-2.5 py-0.5 border-2';
+        ? 'text-[10px] px-2 py-0.5'
+        : 'text-[11px] px-2.5 py-0.5';
 
   return (
     <motion.span
       key={`${status}-${text}`}
-      initial={reduceMotion ? { opacity: 0 } : { scale: 1.55, opacity: 0, rotate: cfg.rotate * 2 }}
-      animate={{ scale: 1, opacity: 1, rotate: cfg.rotate }}
-      transition={{ type: 'spring', stiffness: 460, damping: 22 }}
-      className={`rubber-stamp select-none ${sizeClass} ${cfg.color} ${className}`}
+      initial={reduceMotion ? { opacity: 0 } : { scale: 0.85, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ type: 'spring', stiffness: 420, damping: 26 }}
+      className={`inline-flex select-none items-center gap-1.5 whitespace-nowrap rounded-full font-semibold uppercase tracking-wide ${sizeClass} ${cfg.color} ${className}`}
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-current" />
+      <span className="h-1.5 w-1.5 rounded-full bg-current opacity-80" aria-hidden="true" />
       {text}
     </motion.span>
   );

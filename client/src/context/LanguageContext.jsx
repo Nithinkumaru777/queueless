@@ -5,11 +5,18 @@ const LanguageContext = createContext(null);
 
 const STORAGE_KEY = 'queueless_lang';
 
+// Order shown in the language picker. `native` is what a reader of that language recognises.
+export const LANGUAGES = [
+  { code: 'en', native: 'English', english: 'English' },
+  { code: 'kn', native: 'ಕನ್ನಡ', english: 'Kannada' },
+  { code: 'hi', native: 'हिन्दी', english: 'Hindi' },
+];
+
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      return saved === 'kn' ? 'kn' : 'en';
+      return LANGUAGES.some((l) => l.code === saved) ? saved : 'en';
     } catch {
       return 'en';
     }
@@ -18,15 +25,11 @@ export function LanguageProvider({ children }) {
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, lang);
-      document.documentElement.lang = lang === 'kn' ? 'kn' : 'en';
+      document.documentElement.lang = lang;
     } catch {
       // ignore storage errors
     }
   }, [lang]);
-
-  const toggleLanguage = useCallback(() => {
-    setLang((prev) => (prev === 'en' ? 'kn' : 'en'));
-  }, []);
 
   const t = useCallback(
     (key, fallback) => {
@@ -37,7 +40,7 @@ export function LanguageProvider({ children }) {
   );
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLanguage, t }}>
+    <LanguageContext.Provider value={{ lang, setLang, t }}>
       {children}
     </LanguageContext.Provider>
   );

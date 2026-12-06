@@ -120,7 +120,7 @@ export default function PrintingSlipStory() {
     <section
       ref={sectionRef}
       aria-labelledby="how-it-prints-heading"
-      className="relative border-y-2 border-ink bg-paper-deep py-14 sm:py-20 overflow-hidden"
+      className="relative border-y border-line bg-paper-deep py-14 sm:py-20 overflow-hidden"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -142,7 +142,7 @@ export default function PrintingSlipStory() {
             </p>
 
             {/* Feed Progress Meter */}
-            <div className="mt-6 border-2 border-ink bg-paper-light p-3.5">
+            <div className="mt-6 border border-line rounded-xl bg-paper-light p-3.5">
               <div className="flex items-center justify-between font-mono text-[11px] font-bold uppercase">
                 <span>THERMAL PAPER FEED</span>
                 <span className="text-signal">FORM KAR-OPD-03</span>
@@ -160,7 +160,7 @@ export default function PrintingSlipStory() {
           {/* Right Thermal Dispenser Slot + Emerging Long Paper Slip */}
           <div className="lg:col-span-7">
             {/* Dark Cast-Metal Printer Housing */}
-            <div className="relative z-20 rounded-t-slip border-2 border-ink bg-ink px-5 py-4 text-paper-light shadow-slip-lift">
+            <div className="relative z-20 rounded-t-slip border border-line rounded-xl bg-ink px-5 py-4 text-paper-light shadow-slip-lift">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-signal" />
@@ -172,17 +172,17 @@ export default function PrintingSlipStory() {
                 <span className="font-mono text-[11px] text-marigold">80mm ROLL</span>
               </div>
               {/* Physical Slot Mouth */}
-              <div className="mt-3 h-3.5 w-full rounded-full border border-line-dark bg-[#080808] shadow-inner" />
+              <div className="mt-3 h-3.5 w-full rounded-full border border-line-dark bg-ink shadow-inner" />
             </div>
 
             {/* Clipped Mask Window Below Printer Mouth */}
             <div className="relative -mt-2 overflow-hidden px-2 pb-6 pt-0 sm:px-4">
               <div
                 ref={slipRef}
-                className="perforated-bottom relative border-x-2 border-b-2 border-ink bg-paper-light px-5 pb-8 pt-6 shadow-slip-lift sm:px-8"
+                className="perforated-bottom relative border-x-2 border-b border-line bg-paper-light px-5 pb-8 pt-6 shadow-slip-lift sm:px-8"
               >
                 {/* Receipt Header */}
-                <div className="flex items-center justify-between border-b-2 border-dashed border-line pb-3 font-mono text-xs text-ink-muted">
+                <div className="flex items-center justify-between border-b-2 border-solid border-line pb-3 font-mono text-xs text-ink-muted">
                   <span>GOVT. HOSPITAL OPD QUEUE RECEIPT</span>
                   <span>ISSUED: ONLINE</span>
                 </div>
@@ -242,7 +242,7 @@ export default function PrintingSlipStory() {
                 </div>
 
                 {/* Bottom Tear Barcode Graphic */}
-                <div className="mt-3 border-t-2 border-ink pt-4 flex items-center justify-between">
+                <div className="mt-3 border-t border-line pt-4 flex items-center justify-between">
                   <div className="flex items-center gap-[2px]" aria-hidden="true">
                     {[3, 1, 2, 4, 1, 2, 1, 3, 2, 1, 4, 2, 1, 2, 3, 1, 2].map((w, i) => (
                       <span

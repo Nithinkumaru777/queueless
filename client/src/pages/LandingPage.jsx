@@ -45,7 +45,7 @@ function FlapHeadlineWord({ word, delayOffset = 0, accent = false }) {
             ease: [0.22, 1, 0.36, 1],
           }}
           style={{ transformOrigin: '50% 0%' }}
-          className={`inline-block ${accent ? 'italic text-signal' : ''}`}
+          className={`inline-block ${accent ? 'text-signal' : ''}`}
         >
           {ch === ' ' ? '\u00A0' : ch}
         </motion.span>
@@ -131,12 +131,12 @@ export default function LandingPage() {
       <LiveTicker hospitals={hospitals} />
 
       {/* Asymmetric Editorial Hero */}
-      <section className="ledger-grid relative border-b-2 border-ink">
+      <section className="relative border-b border-line bg-gradient-to-b from-paper-light to-paper">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:py-24">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             {/* Left 7 Columns: Editorial Masthead + Flap-Tile Headline */}
             <div className="lg:col-span-7">
-              <div className="inline-flex flex-wrap items-center gap-2 border-2 border-ink bg-paper-light px-3 py-1.5 shadow-slip">
+              <div className="inline-flex flex-wrap items-center gap-2 border border-line rounded-xl bg-paper-light px-3 py-1.5 shadow-slip">
                 <span className="h-2 w-2 rounded-full bg-signal" />
                 <span className="font-mono text-[11px] font-bold uppercase tracking-stamp text-ink">
                   BENGALURU GOVT. OPD QUEUE DISPATCH
@@ -196,7 +196,7 @@ export default function LandingPage() {
               </div>
 
               {/* Local Context Footnote */}
-              <div className="mt-10 grid grid-cols-2 gap-4 border-t-2 border-ink pt-6 sm:grid-cols-3">
+              <div className="mt-10 grid grid-cols-2 gap-4 border-t border-line pt-6 sm:grid-cols-3">
                 <div>
                   <span className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                     LIVE NOW SERVING
@@ -266,7 +266,7 @@ export default function LandingPage() {
                     </div>
 
                     {/* Split-Flap Now Serving + Wait Ring */}
-                    <div className="mt-6 flex flex-col items-center justify-between gap-6 border-y border-dashed border-line py-6 sm:flex-row">
+                    <div className="mt-6 flex flex-col items-center justify-between gap-6 border-y border-solid border-line py-6 sm:flex-row">
                       <div>
                         <span className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                           {t('nowServing')}
@@ -302,7 +302,7 @@ export default function LandingPage() {
                         <span className="font-mono text-xl font-extrabold text-ink">
                           A-050
                         </span>
-                        <span className="mt-0.5 rounded-[2px] bg-marigold px-1.5 py-0.5 font-mono text-[10px] font-bold text-ink">
+                        <span className="mt-0.5 rounded-md bg-marigold px-1.5 py-0.5 font-mono text-[10px] font-bold text-ink">
                           3 AHEAD · 18m
                         </span>
                       </LiveWaitRing>
@@ -344,7 +344,7 @@ export default function LandingPage() {
       {/* Dark-Ink Civic Impact Ledger */}
       <section
         aria-label="Bengaluru OPD daily metrics"
-        className="border-y-2 border-ink bg-ink py-16 text-paper-light"
+        className="border-y border-line bg-ink py-16 text-paper-light"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end">
