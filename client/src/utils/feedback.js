@@ -16,7 +16,7 @@ function getAudioContext() {
   return sharedAudioCtx;
 }
 
-export function unlockAudio() {
+export function enableAudioContext() {
   const ctx = getAudioContext();
   if (ctx && ctx.state === 'suspended') {
     return ctx.resume().catch(() => {});

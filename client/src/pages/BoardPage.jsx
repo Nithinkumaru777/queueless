@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import api from '../services/api';
 import socketService from '../services/socket';
 import { useLanguage } from '../context/LanguageContext';
-import { playStationChime, unlockAudio } from '../utils/feedback';
+import { playStationChime, enableAudioContext } from '../utils/feedback';
 import FlapNumber from '../components/ui/FlapNumber';
 import RubberStamp from '../components/ui/RubberStamp';
 import MagneticButton from '../components/ui/MagneticButton';
@@ -128,7 +128,7 @@ export default function BoardPage() {
   }, [hospitalId, soundEnabled]);
 
   const handleToggleSound = async () => {
-    await unlockAudio();
+    await enableAudioContext();
     const next = !soundEnabled;
     setSoundEnabled(next);
     if (next) playStationChime();
