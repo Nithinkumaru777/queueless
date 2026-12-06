@@ -27,7 +27,9 @@ const PrintingSlipStory = lazy(() => import('../components/landing/PrintingSlipS
 function FlapHeadlineWord({ word, delayOffset = 0, accent = false }) {
   const reduceMotion = useReducedMotion();
   return (
-    <span className="inline-flex flex-wrap">
+    <>
+    <span className="sr-only">{word}</span>
+    <span className="inline-flex flex-wrap" aria-hidden="true">
       {word.split('').map((ch, idx) => (
         <motion.span
           key={`${ch}-${idx}`}
@@ -49,6 +51,7 @@ function FlapHeadlineWord({ word, delayOffset = 0, accent = false }) {
         </motion.span>
       ))}
     </span>
+    </>
   );
 }
 
@@ -60,11 +63,16 @@ export default function LandingPage() {
 
   useEffect(() => {
     let mounted = true;
+    let rooms = [];
 
     async function fetchInitial() {
       try {
         const list = await api.getHospitals();
-        if (mounted) setHospitals(list);
+        if (!mounted) return;
+        setHospitals(list);
+        // Server only broadcasts queue:update to hospital/dept rooms.
+        rooms = list.map((h) => `hospital:${h._id}`);
+        rooms.forEach((r) => socketService.join(r));
       } finally {
         if (mounted) setLoading(false);
       }
@@ -101,6 +109,7 @@ export default function LandingPage() {
     return () => {
       mounted = false;
       unsub();
+      rooms.forEach((r) => socketService.leave(r));
     };
   }, []);
 

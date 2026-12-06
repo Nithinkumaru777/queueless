@@ -136,6 +136,15 @@ export default function PatientDashboard() {
     [tokens]
   );
 
+  // Join each active token's dept room so queue:update (people ahead / now serving) arrives live.
+  const activeDeptKey = activeTokens.map((tk) => tk.department._id).sort().join(',');
+  useEffect(() => {
+    if (!activeDeptKey) return undefined;
+    const rooms = activeDeptKey.split(',').map((id) => `dept:${id}`);
+    rooms.forEach((r) => socketService.join(r));
+    return () => rooms.forEach((r) => socketService.leave(r));
+  }, [activeDeptKey]);
+
   const historyTokens = useMemo(
     () => tokens.filter((tk) => !['waiting', 'serving'].includes(tk.status)),
     [tokens]

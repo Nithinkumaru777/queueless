@@ -37,10 +37,15 @@ export default function HospitalsPage() {
 
   useEffect(() => {
     let mounted = true;
+    let rooms = [];
     api
       .getHospitals()
       .then((data) => {
-        if (mounted) setHospitals(data);
+        if (!mounted) return;
+        setHospitals(data);
+        // Server only broadcasts queue:update to hospital/dept rooms.
+        rooms = data.map((h) => `hospital:${h._id}`);
+        rooms.forEach((r) => socketService.join(r));
       })
       .finally(() => {
         if (mounted) setLoading(false);
@@ -75,6 +80,7 @@ export default function HospitalsPage() {
     return () => {
       mounted = false;
       unsub();
+      rooms.forEach((r) => socketService.leave(r));
     };
   }, []);
 

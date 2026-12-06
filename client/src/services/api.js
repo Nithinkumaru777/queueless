@@ -217,6 +217,13 @@ function enrichToken(token, db) {
   };
 }
 
+// Contract §6 scope rule: staff may only touch departments of their own hospital.
+function assertStaffScope(user, dept) {
+  if (user.role === 'staff' && dept.hospitalId !== user.hospitalId) {
+    throw createApiError(403, 'Staff may only manage departments at their assigned hospital.');
+  }
+}
+
 function updateRollingAvg(dept) {
   if (!dept.servingStartedAt) return;
   const elapsedMins = Math.max(
@@ -648,9 +655,7 @@ export const api = {
     }
     const dept = db.departments.find((d) => d._id === departmentId);
     if (!dept) throw createApiError(404, 'Department not found.');
-    if (user.role === 'staff' && user.hospitalId && dept.hospitalId !== user.hospitalId) {
-      throw createApiError(403, 'Staff may only manage departments at their assigned hospital.');
-    }
+    assertStaffScope(user, dept);
 
     const deptTokens = db.tokens.filter((t) => t.departmentId === departmentId);
     const currentServing = deptTokens.find((t) => t.status === 'serving') || null;
@@ -699,6 +704,7 @@ export const api = {
     }
     const dept = db.departments.find((d) => d._id === departmentId);
     if (!dept) throw createApiError(404, 'Department not found.');
+    assertStaffScope(user, dept);
     if (dept.status !== 'open') {
       throw createApiError(400, 'Resume the department before calling the next token.');
     }
@@ -777,6 +783,7 @@ export const api = {
     }
     const dept = db.departments.find((d) => d._id === departmentId);
     if (!dept) throw createApiError(404, 'Department not found.');
+    assertStaffScope(user, dept);
 
     const serving = db.tokens.find(
       (t) => t.departmentId === departmentId && t.status === 'serving'
@@ -839,6 +846,7 @@ export const api = {
     }
     const dept = db.departments.find((d) => d._id === departmentId);
     if (!dept) throw createApiError(404, 'Department not found.');
+    assertStaffScope(user, dept);
 
     const latestSkipped = db.tokens
       .filter((t) => t.departmentId === departmentId && t.status === 'skipped')
@@ -922,6 +930,7 @@ export const api = {
     }
     const dept = db.departments.find((d) => d._id === departmentId);
     if (!dept) throw createApiError(404, 'Department not found.');
+    assertStaffScope(user, dept);
     dept.status = status;
     const deptView = computeDepartmentView(dept, db);
     saveMockDb(db);
