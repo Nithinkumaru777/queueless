@@ -19,7 +19,7 @@
 | **Sprint 1** | Dec 5 – Dec 6 | Requirements, design system, frontend (`/client`), mock adapter & auth | 29 | Completed |
 | **Sprint 2** | Dec 6 – Dec 7 | Backend APIs (`/server`), MongoDB models, JWT/RBAC, Socket.io & integration | 36 | Completed |
 | **Sprint 3** | Dec 7 – Dec 8 | Pre-dev docs, QA test suite, deployment, Scrum docs & final demo | 21 | In Progress |
-| **Total** | **Dec 5 – Dec 8** | **Full MERN + Socket.io Delivery** | **86** | **78 Done / 8 Remaining** |
+| **Total** | **Dec 5 – Dec 8** | **Full MERN + Socket.io Delivery** | **86** | **83 Done / 3 Remaining** |
 
 ---
 
@@ -100,10 +100,10 @@ Complete Scrum governance artifacts and GitHub board tracking, deliver Pre-Dev a
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
 | `US-13` | Scrum artifacts (`docs/scrum/*`), `scripts/worklog.sh` & GitHub Project Board | Scrum | `@Sheshadri4433` | Must Have | 5 | Done |
 | `US-14` | 3-minute `DEMO_SCRIPT.md` & unified `docs/FINAL_DOCUMENTATION.md` | Scrum | `@Sheshadri4433` | Must Have | 3 | Done |
-| `US-15` | Pre-Dev architecture diagrams, ER diagram, DFD & SRS (`docs/pre-dev/`) | Pre-Dev | `@PRAJWAL-GS77` | Must Have | 5 | Todo |
+| `US-15` | Pre-Dev architecture diagrams, ER diagram, DFD & SRS (`docs/pre-dev/`) | Pre-Dev | `@PRAJWAL-GS77` | Must Have | 5 | Done |
 | `US-16` | Automated API contract & role-guard test suite (`/tests` + `docs/testing/`) | QA | `@prajwalart` | Must Have | 5 | Done |
 | `US-17` | Cloud deployment of `/server` (MongoDB Atlas) & `/client` + live URLs | Deploy | `@prajwalart` | Should Have | 3 | In Progress |
-| **Total** | | | | | **21** | **13 Done / 8 Remaining** |
+| **Total** | | | | | **21** | **18 Done / 3 Remaining** |
 
 ### Definition of Done (Sprint 3)
 - All role PRs (`docs/scrum-process`, `docs/predev-*`, `test/*`, `deploy/*`) merged cleanly into `dev`, then `dev` merged into `main`.

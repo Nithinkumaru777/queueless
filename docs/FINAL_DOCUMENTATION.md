@@ -69,18 +69,20 @@ QueueLess was executed across **Sprint 0 (Setup)** and **Sprints 1–3 (Dec 5 �
 ### Velocity Snapshot (as of 7 Dec 2026)
 - **Sprint 1 (Dec 5–6)**: `29 / 29 SP` delivered (`100%` — Frontend & API Contract)
 - **Sprint 2 (Dec 6–7)**: `36 / 36 SP` delivered (`100%` — Backend APIs, Sockets & Integration via PR #2)
-- **Sprint 3 (Dec 7–8)**: `13 / 21 SP` delivered (`US-13`, `US-14` Scrum & Docs via PR #23; `US-16` Full Test Suite & CI via PR #8); `8 SP` remaining (`US-15` Pre-Dev, `US-17` Live Deployment URLs)
+- **Sprint 3 (Dec 7–8)**: `18 / 21 SP` delivered (`US-13`, `US-14` Scrum via PR #23; `US-16` QA & CI via PR #8; `US-15` Pre-Dev via PR #25); `3 SP` remaining (`US-17` Live Deployment URLs)
 
 ---
 
 ## 6. Pre-Development & Architecture Docs (`docs/pre-dev/`)
 
-> **Status**: _Pending teammate PR (`docs/predev-*` → `dev`). Update links below once `@PRAJWAL-GS77` merges `docs/pre-dev/`._
+> **Status**: _Completed & merged into `dev` via PR #25 (`docs/predev-analysis`) by `@PRAJWAL-GS77`._
 
-- [ ] **System Architecture Diagram**: `docs/pre-dev/ARCHITECTURE.md` *(pending push)*
-- [ ] **ER Diagram & Database Design**: `docs/pre-dev/ER_DIAGRAM.md` *(pending push)*
-- [ ] **Software Requirements Specification (SRS)**: `docs/pre-dev/SRS.md` *(pending push)*
-- [ ] **UI Wireframes & User Flows**: `docs/pre-dev/WIREFRAMES.md` *(pending push)*
+- [x] **Market Research & Competitive Analysis**: [`docs/pre-dev/MARKET_RESEARCH.md`](./pre-dev/MARKET_RESEARCH.md)
+- [x] **Software Requirements Specification (IEEE 830 SRS)**: [`docs/pre-dev/SRS.md`](./pre-dev/SRS.md)
+- [x] **User Personas & Journey Maps**: [`docs/pre-dev/PERSONAS.md`](./pre-dev/PERSONAS.md)
+- [x] **System Architecture, ERD, Sequence, DFD & RBAC**: [`docs/pre-dev/SYSTEM_DESIGN.md`](./pre-dev/SYSTEM_DESIGN.md)
+- [x] **Feasibility Study & Risk Register**: [`docs/pre-dev/FEASIBILITY.md`](./pre-dev/FEASIBILITY.md)
+- [x] **Pre-Dev Viva Summary Notes**: [`docs/pre-dev/VIVA_NOTES.md`](./pre-dev/VIVA_NOTES.md)
 
 ---
 
