@@ -57,11 +57,12 @@
 <!-- AUTO-COMMITS:START -->
 ## Automated Commit Ledger (Generated via `scripts/worklog.sh`)
 
-> Last generated: 2026-12-07 13:37 IST from `git log HEAD --no-merges --author=...`
+> Last generated: 2026-12-07 13:57 IST from `git log HEAD --no-merges --author=...`
 
 ### Nithin Kumar (`@Nithinkumaru777`) — Front-End Lead
-_Total commits: 29_
+_Total commits: 30_
 
+- `fd9efce` (2026-12-07) — docs(readme): credit @Sheshadri4433 and @prajwalart in team roles
 - `35ec0aa` (2026-12-07) — docs(readme): credit @smshakeer2007 as Backend Lead
 - `39e62b7` (2026-12-07) — docs(readme): align CIA-3 team table with 5-member role split
 - `2164be9` (2026-12-07) — chore(github): add pull request template and bug/user-story issue templates
@@ -105,8 +106,10 @@ _Total commits: 8_
 - `4ccf360` (2026-12-07) — chore(server): scaffold Express server package, config, and utilities
 
 ### Sheshadri S (`@Sheshadri4433`) — Scrum Master
-_Total commits: 19_
+_Total commits: 21_
 
+- `ad0801b` (2026-12-07) — docs(scrum): sync Scrum docs and FINAL_DOCUMENTATION with merged QA suite (PR #8)
+- `10d2dc8` (2026-12-07) — docs(scrum): refresh worklog commit ledger before push
 - `b8be47a` (2026-12-07) — chore(scrum): support project owner fallback and Review column in setup-github-board.sh
 - `5e7c6f9` (2026-12-07) — docs(scrum): update DAILY_WORKLOG with teammate handles and ledger
 - `986e85c` (2026-12-07) — docs(scrum): assign @PRAJWAL-GS77 (Pre-Dev) and @prajwalart (QA/Deploy)
@@ -131,6 +134,12 @@ _Total commits: 19_
 - _No commits recorded on current branch yet._
 
 ### @prajwalart — QA & Testing / Deployer
-- _No commits recorded on current branch yet._
+_Total commits: 5_
+
+- `77cc684` (2026-12-07) — fix(ci): sync server package-lock.json and use Node 24 in GitHub Actions
+- `b3000d9` (2026-12-07) — chore(ci,deploy): add GitHub Actions CI, Render, Vercel, and test/deployment docs
+- `000ea51` (2026-12-07) — test(e2e): add Playwright full-stack E2E suite with live Socket.io verification
+- `f2b3000` (2026-12-07) — test(client): add Vitest and React Testing Library component tests
+- `6350a29` (2026-12-07) — test(server): add Jest, Supertest, and mongodb-memory-server API test suite
 
 <!-- AUTO-COMMITS:END -->
