@@ -10,11 +10,11 @@
 
 | Suite | Tool | Suites / Files | Passed | Failed | Pass Rate | Duration |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Backend API & Integration** | Jest + Supertest + `mongodb-memory-server` | 5 files | 21 | 0 | **100%** | 12.13s |
-| **Frontend Component & Unit** | Vitest + React Testing Library + `jsdom` | 4 files | 10 | 0 | **100%** | 3.25s |
-| **End-to-End (Full Stack)** | Playwright (Chromium) | 1 spec | 2 | 0 | **100%** | 13.7s |
-| **Frontend Production Build** | Vite (`npm run build`) | — | 1 | 0 | **100%** | 4.22s |
-| **TOTAL** | — | **10 files** | **34** | **0** | **100%** | **33.30s** |
+| **Backend API & Integration** | Jest + Supertest + `mongodb-memory-server` | 8 files | 32 | 0 | **100%** | 16.80s |
+| **Frontend Component & Unit** | Vitest + React Testing Library + `jsdom` | 7 files | 14 | 0 | **100%** | 3.70s |
+| **End-to-End (Full Stack)** | Playwright (Chromium) | 1 spec | 2 | 0 | **100%** | 13.70s |
+| **Frontend Production Build** | Vite (`npm run build`) | — | 1 | 0 | **100%** | 3.65s |
+| **TOTAL** | — | **16 files** | **49** | **0** | **100%** | **37.85s** |
 
 ---
 
@@ -24,10 +24,10 @@ Measured via `npm --prefix server run test:coverage`:
 
 | Metric | Coverage |
 | :--- | :---: |
-| **Statements** | **82.17%** |
-| **Branches** | **52.90%** |
-| **Functions** | **78.89%** |
-| **Lines** | **83.92%** |
+| **Statements** | **88.61%** |
+| **Branches** | **60.60%** |
+| **Functions** | **92.66%** |
+| **Lines** | **90.32%** |
 
 Key module highlights:
 - `src/routes/*`: **100%** statements / lines
@@ -35,6 +35,8 @@ Key module highlights:
 - `src/controllers/authController.js`: **96.42%** statements
 - `src/controllers/adminController.js`: **94.73%** statements
 - `src/controllers/publicController.js`: **93.75%** statements
+- `src/controllers/hospitalController.js`: **82.03%** statements / **90.26%** lines
+- `src/sockets/index.js`: **70.96%** statements / **71.42%** lines
 - `src/utils/queueHelpers.js`: **93.97%** statements / **97.22%** lines
 
 ---
