@@ -194,8 +194,8 @@
 - **Story Points**: 5
 - **Sprint**: Sprint 3 | **Owner**: `@prajwalart` | **Status**: Done
 - **Acceptance Criteria**:
-  - [x] Automated test suite (`server/tests/`, `client/src/tests/`, `tests/e2e/queueless.spec.js`) verifies Auth, Patient Token booking/cancel (`409`), Staff hospital scope (`403`), Admin CRUD, and live Socket.io updates (`34 / 34` passed).
-  - [x] Test execution summary (`docs/testing/TEST_REPORT.md`) and Playwright screenshots (`tests/e2e/screenshots/`) merged via PR #8.
+  - [x] Automated test suite (`server/tests/`, `client/src/tests/`, `tests/e2e/queueless.spec.js`) verifies Auth, Patient Token booking/cancel (`409`), Staff hospital scope (`403`), Admin CRUD, and live Socket.io updates (`49 / 49` passed, `90.32%` backend line coverage).
+  - [x] Test execution summary (`docs/testing/TEST_REPORT.md`) and Playwright screenshots (`tests/e2e/screenshots/`) merged via PR #8 & PR #29.
 
 ### `US-17` — Cloud Deployment (Frontend, Backend & MongoDB Atlas)
 - **Story**: As the **Tester / Deployer**, I want `/server` deployed with MongoDB Atlas and `/client` deployed with `VITE_USE_MOCK=false`, so that evaluators can access a live production URL during the demo.
@@ -204,8 +204,8 @@
 - **Sprint**: Sprint 3 | **Owner**: `@prajwalart` | **Status**: In Progress
 - **Acceptance Criteria**:
   - [ ] Backend live URL responds `200 OK` on `/api/health` and serves seeded Bengaluru hospitals.
-  - [ ] Frontend live URL connects to backend REST & Socket.io with `CLIENT_URL` CORS configured.
-  - [ ] Deployment URLs recorded in `docs/FINAL_DOCUMENTATION.md`.
+  - [x] Frontend live URL deployed on Vercel (`https://client-beta-snowy-64.vercel.app`, `9afed04`).
+  - [ ] Full backend Render URL recorded in `docs/DEPLOYMENT.md` and `docs/FINAL_DOCUMENTATION.md`.
 
 ### `US-18` — SMS/WhatsApp Turn Alerts & Walk-in QR Kiosk Printout
 - **Story**: As a **Patient without a Smartphone**, I want SMS/WhatsApp turn reminders and a walk-in QR slip printout at the hospital reception kiosk, so that non-smartphone patients receive the same wait visibility.
