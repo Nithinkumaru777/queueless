@@ -57,7 +57,7 @@
 <!-- AUTO-COMMITS:START -->
 ## Automated Commit Ledger (Generated via `scripts/worklog.sh`)
 
-> Last generated: 2026-12-07 12:21 IST from `git log HEAD --no-merges --author=...`
+> Last generated: 2026-12-07 12:22 IST from `git log HEAD --no-merges --author=...`
 
 ### Nithin Kumar (`@Nithinkumaru777`) — Front-End Lead
 _Total commits: 29_
@@ -105,8 +105,10 @@ _Total commits: 8_
 - `4ccf360` (2026-12-07) — chore(server): scaffold Express server package, config, and utilities
 
 ### Sheshadri S (`@Sheshadri4433`) — Scrum Master
-_Total commits: 13_
+_Total commits: 15_
 
+- `3d52bb7` (2026-12-07) — docs(scrum): align daily worklog commit counts with git log
+- `b5222f7` (2026-12-07) — docs(scrum): populate daily worklog commit ledger via worklog.sh
 - `9a3d27e` (2026-12-07) — fix(scrum): fix REPO_ROOT resolution in worklog.sh
 - `fd2d69f` (2026-12-07) — fix(scrum): ensure worklog.sh includes /usr/bin in PATH on Windows
 - `97c356f` (2026-12-07) — chore(scrum): add gh CLI automation script for QueueLess Board and PR
