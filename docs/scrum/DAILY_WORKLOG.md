@@ -57,11 +57,12 @@
 <!-- AUTO-COMMITS:START -->
 ## Automated Commit Ledger (Generated via `scripts/worklog.sh`)
 
-> Last generated: 2026-12-07 13:57 IST from `git log HEAD --no-merges --author=...`
+> Last generated: 2026-12-07 14:09 IST from `git log HEAD --no-merges --author=...`
 
 ### Nithin Kumar (`@Nithinkumaru777`) — Front-End Lead
-_Total commits: 30_
+_Total commits: 31_
 
+- `fe656b4` (2026-12-07) — docs(readme): credit @PRAJWAL-GS77 as Completed Pre-Dev Lead
 - `fd9efce` (2026-12-07) — docs(readme): credit @Sheshadri4433 and @prajwalart in team roles
 - `35ec0aa` (2026-12-07) — docs(readme): credit @smshakeer2007 as Backend Lead
 - `39e62b7` (2026-12-07) — docs(readme): align CIA-3 team table with 5-member role split
@@ -106,8 +107,10 @@ _Total commits: 8_
 - `4ccf360` (2026-12-07) — chore(server): scaffold Express server package, config, and utilities
 
 ### Sheshadri S (`@Sheshadri4433`) — Scrum Master
-_Total commits: 21_
+_Total commits: 23_
 
+- `1acaf70` (2026-12-07) — docs(scrum): sync Scrum docs and FINAL_DOCUMENTATION with merged Pre-Dev suite (PR #25)
+- `e6d0986` (2026-12-07) — docs(scrum): refresh worklog ledger with QA and Scrum commits
 - `ad0801b` (2026-12-07) — docs(scrum): sync Scrum docs and FINAL_DOCUMENTATION with merged QA suite (PR #8)
 - `10d2dc8` (2026-12-07) — docs(scrum): refresh worklog commit ledger before push
 - `b8be47a` (2026-12-07) — chore(scrum): support project owner fallback and Review column in setup-github-board.sh
@@ -131,7 +134,14 @@ _Total commits: 21_
 - `d7fd2d5` (2026-12-07) — docs(scrum): add prioritized product backlog with MoSCoW and story points
 
 ### @PRAJWAL-GS77 — Pre-Development Lead
-- _No commits recorded on current branch yet._
+_Total commits: 6_
+
+- `70ad1d6` (2026-12-07) — docs(pre-dev): add one-page viva summary notes
+- `5891392` (2026-12-07) — docs(pre-dev): add technical, economic, operational, schedule feasibility and risks
+- `5e77550` (2026-12-07) — docs(pre-dev): add system architecture, ERD, sequence, DFD, and RBAC docs
+- `a55d428` (2026-12-07) — docs(pre-dev): add user personas and journey maps
+- `82fd828` (2026-12-07) — docs(pre-dev): add IEEE 830 software requirements specification
+- `196fbac` (2026-12-07) — docs(pre-dev): add market research and competitive analysis
 
 ### @prajwalart — QA & Testing / Deployer
 _Total commits: 5_
