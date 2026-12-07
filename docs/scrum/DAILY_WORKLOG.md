@@ -57,7 +57,7 @@
 <!-- AUTO-COMMITS:START -->
 ## Automated Commit Ledger (Generated via `scripts/worklog.sh`)
 
-> Last generated: 2026-12-07 14:09 IST from `git log HEAD --no-merges --author=...`
+> Last generated: 2026-12-07 19:47 IST from `git log HEAD --no-merges --author=...`
 
 ### Nithin Kumar (`@Nithinkumaru777`) — Front-End Lead
 _Total commits: 31_
@@ -107,8 +107,10 @@ _Total commits: 8_
 - `4ccf360` (2026-12-07) — chore(server): scaffold Express server package, config, and utilities
 
 ### Sheshadri S (`@Sheshadri4433`) — Scrum Master
-_Total commits: 23_
+_Total commits: 25_
 
+- `42baa55` (2026-12-07) — docs(scrum): sync Scrum docs and FINAL_DOCUMENTATION with PR #29 (49/49 tests & Vercel URL)
+- `180c534` (2026-12-07) — docs(scrum): refresh worklog ledger with Pre-Dev and Scrum commits
 - `1acaf70` (2026-12-07) — docs(scrum): sync Scrum docs and FINAL_DOCUMENTATION with merged Pre-Dev suite (PR #25)
 - `e6d0986` (2026-12-07) — docs(scrum): refresh worklog ledger with QA and Scrum commits
 - `ad0801b` (2026-12-07) — docs(scrum): sync Scrum docs and FINAL_DOCUMENTATION with merged QA suite (PR #8)
@@ -144,8 +146,16 @@ _Total commits: 6_
 - `196fbac` (2026-12-07) — docs(pre-dev): add market research and competitive analysis
 
 ### @prajwalart — QA & Testing / Deployer
-_Total commits: 5_
+_Total commits: 13_
 
+- `9afed04` (2026-12-07) — docs: add live Vercel deployment URL to README and DEPLOYMENT.md
+- `de70479` (2026-12-07) — docs(testing): update TEST_REPORT with 90.32% line coverage results
+- `52ec45b` (2026-12-07) — test(client): verify English and Kannada translation keys
+- `903ac5d` (2026-12-07) — test(client): add LiveWaitRing SVG ring component tests
+- `ef55014` (2026-12-07) — test(client): add RubberStamp component unit tests
+- `05c7b12` (2026-12-07) — test(sockets): verify queue:update and token:called room broadcasts
+- `386d9af` (2026-12-07) — test(server): add health, 404, invalid JWT, and error handler tests
+- `74ec2b9` (2026-12-07) — test(server): add hospital and department read/404 API tests
 - `77cc684` (2026-12-07) — fix(ci): sync server package-lock.json and use Node 24 in GitHub Actions
 - `b3000d9` (2026-12-07) — chore(ci,deploy): add GitHub Actions CI, Render, Vercel, and test/deployment docs
 - `000ea51` (2026-12-07) — test(e2e): add Playwright full-stack E2E suite with live Socket.io verification
