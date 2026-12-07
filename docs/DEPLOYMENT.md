@@ -12,7 +12,7 @@ This guide deploys **QueueLess** completely on free tiers:
 
 > Replace the placeholder URLs below once you complete the Render & Vercel dashboard steps.
 
-- **Live Frontend (Vercel):** `https://<your-queueless-app>.vercel.app`
+- **Live Frontend (Vercel):** https://client-beta-snowy-64.vercel.app
 - **Live Backend API (Render):** `https://<your-queueless-api>.onrender.com/api/health`
 
 | Role | Email | Password | Dashboard |
