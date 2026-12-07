@@ -13,9 +13,9 @@
 | :--- | :--- | :---: | :---: | :--- |
 | **Sprint 1** (Dec 5–6) | `US-01` – `US-06` | 29 | 29 | Done |
 | **Sprint 2** (Dec 6–7) | `US-07` – `US-12` | 36 | 36 | Done |
-| **Sprint 3** (Dec 7–8) | `US-13` – `US-17` | 21 | 13 | In Progress |
+| **Sprint 3** (Dec 7–8) | `US-13` – `US-17` | 21 | 18 | In Progress |
 | **Future / Deferred** | `US-18` | 2 *(uncommitted)* | 0 | Deferred |
-| **Total (Committed)** | **17 stories** | **86** | **78** | **90.7% Complete** |
+| **Total (Committed)** | **17 stories** | **86** | **83** | **96.5% Complete** |
 
 ---
 
@@ -183,10 +183,10 @@
 - **Story**: As the **Pre-Development Lead**, I want formal system architecture diagrams, ER diagram, data-flow diagrams, SRS, and wireframes in `docs/pre-dev/`, so that design decisions are documented before viva review.
 - **Priority**: Must Have
 - **Story Points**: 5
-- **Sprint**: Sprint 3 | **Owner**: `@PRAJWAL-GS77` | **Status**: Todo
+- **Sprint**: Sprint 3 | **Owner**: `@PRAJWAL-GS77` | **Status**: Done
 - **Acceptance Criteria**:
-  - [ ] Architecture, ER diagram (Users, Hospitals, Departments, Tokens), and DFD added under `docs/pre-dev/`.
-  - [ ] PR opened from `docs/predev-*` into `dev`.
+  - [x] Architecture, ER diagram, Sequence, DFD, RBAC, IEEE 830 SRS, Personas, Feasibility, and Market Research merged under `docs/pre-dev/` (`MARKET_RESEARCH.md`, `SRS.md`, `PERSONAS.md`, `SYSTEM_DESIGN.md`, `FEASIBILITY.md`, `VIVA_NOTES.md`).
+  - [x] PR #25 from `docs/predev-analysis` merged into `dev`.
 
 ### `US-16` — Automated API Contract & End-to-End Test Suite
 - **Story**: As the **QA & Testing Lead**, I want automated API tests in `/tests` and a test report in `docs/testing/`, so that every endpoint, RBAC guard, `409 Conflict` rule, and Socket.io event in `API_CONTRACT.md` is verified.

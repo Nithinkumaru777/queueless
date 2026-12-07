@@ -36,7 +36,7 @@
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
 | **Nithin Kumar** (`@Nithinkumaru777`) | Front-End Lead | Added `CONTRIBUTING.md`, `.github/` templates, updated `README.md` team table, merged PR #2 (`feature/backend-api` → `dev`). | 3.5 | **4 commits + PR #2 merge** (`60463a0`, `2164be9`, `39e62b7`, `3536898`, `35ec0aa` — see ledger) | None | Smoke-test live mode (`VITE_USE_MOCK=false`) & support Dec 8 demo. |
 | **Shakeer S** (`@smshakeer2007`) | Back-End Lead | Implemented `/server` models, JWT/RBAC/hospital-scope middleware, atomic `$inc` token issuance, rolling ETA, Socket.io rooms, seed script, `server/VIVA_NOTES.md`, Postman collection & root `concurrently` script (PR #2). | 8.0 | **8 commits** (`4ccf360` .. `38ef7d2` — see ledger) | None | Verify MongoDB Atlas seed & support backend viva defense. |
-| **`@PRAJWAL-GS77`** | Pre-Dev Lead | Finalizing `docs/pre-dev/` architecture, ERD & SRS deliverables. | 3.0 | _Pending push_ | Needs PR opened into `dev` | Merge `docs/predev-*` PR before Dec 8 freeze. |
+| **`@PRAJWAL-GS77`** | Pre-Dev Lead | Delivered `docs/pre-dev/` (`MARKET_RESEARCH.md`, `SRS.md`, `PERSONAS.md`, `SYSTEM_DESIGN.md`, `FEASIBILITY.md`, `VIVA_NOTES.md`) via PR #25. | 5.0 | **6 commits** (`196fbac` .. `70ad1d6` — see ledger) | None | Support architecture/SRS viva defense on Dec 8. |
 | **Sheshadri S** (`@Sheshadri4433`) | Scrum Master | Delivered `docs/scrum/` suite, `scripts/worklog.sh`, `scripts/setup-github-board.sh`, `docs/FINAL_DOCUMENTATION.md`, created **QueueLess Board** + Milestones + 18 Issues, and merged PR #23 into `dev` & `main`. | 5.5 | **20 commits** (`d7fd2d5` .. `10d2dc8` — see ledger) | None | Finalize `FINAL_DOCUMENTATION.md` once Pre-Dev & live deploy URLs land, and lead Dec 8 demo. |
 | **`@prajwalart`** | QA / Deployer | Built Jest/Supertest (`21/21`), Vitest (`10/10`), and Playwright E2E (`2/2`) suites, CI workflow, Render/Vercel deploy guides, and `docs/testing/TEST_REPORT.md` (PR #8). | 6.0 | **5 commits** (`6350a29` .. `77cc684` — see ledger) | Needs live Render/Vercel/Atlas provisioning | Provision live Render/Vercel URLs and update `docs/DEPLOYMENT.md` & `FINAL_DOCUMENTATION.md`. |
 
@@ -57,11 +57,12 @@
 <!-- AUTO-COMMITS:START -->
 ## Automated Commit Ledger (Generated via `scripts/worklog.sh`)
 
-> Last generated: 2026-12-07 13:57 IST from `git log HEAD --no-merges --author=...`
+> Last generated: 2026-12-07 14:09 IST from `git log HEAD --no-merges --author=...`
 
 ### Nithin Kumar (`@Nithinkumaru777`) — Front-End Lead
-_Total commits: 30_
+_Total commits: 31_
 
+- `fe656b4` (2026-12-07) — docs(readme): credit @PRAJWAL-GS77 as Completed Pre-Dev Lead
 - `fd9efce` (2026-12-07) — docs(readme): credit @Sheshadri4433 and @prajwalart in team roles
 - `35ec0aa` (2026-12-07) — docs(readme): credit @smshakeer2007 as Backend Lead
 - `39e62b7` (2026-12-07) — docs(readme): align CIA-3 team table with 5-member role split
@@ -106,8 +107,10 @@ _Total commits: 8_
 - `4ccf360` (2026-12-07) — chore(server): scaffold Express server package, config, and utilities
 
 ### Sheshadri S (`@Sheshadri4433`) — Scrum Master
-_Total commits: 21_
+_Total commits: 23_
 
+- `1acaf70` (2026-12-07) — docs(scrum): sync Scrum docs and FINAL_DOCUMENTATION with merged Pre-Dev suite (PR #25)
+- `e6d0986` (2026-12-07) — docs(scrum): refresh worklog ledger with QA and Scrum commits
 - `ad0801b` (2026-12-07) — docs(scrum): sync Scrum docs and FINAL_DOCUMENTATION with merged QA suite (PR #8)
 - `10d2dc8` (2026-12-07) — docs(scrum): refresh worklog commit ledger before push
 - `b8be47a` (2026-12-07) — chore(scrum): support project owner fallback and Review column in setup-github-board.sh
@@ -131,7 +134,14 @@ _Total commits: 21_
 - `d7fd2d5` (2026-12-07) — docs(scrum): add prioritized product backlog with MoSCoW and story points
 
 ### @PRAJWAL-GS77 — Pre-Development Lead
-- _No commits recorded on current branch yet._
+_Total commits: 6_
+
+- `70ad1d6` (2026-12-07) — docs(pre-dev): add one-page viva summary notes
+- `5891392` (2026-12-07) — docs(pre-dev): add technical, economic, operational, schedule feasibility and risks
+- `5e77550` (2026-12-07) — docs(pre-dev): add system architecture, ERD, sequence, DFD, and RBAC docs
+- `a55d428` (2026-12-07) — docs(pre-dev): add user personas and journey maps
+- `82fd828` (2026-12-07) — docs(pre-dev): add IEEE 830 software requirements specification
+- `196fbac` (2026-12-07) — docs(pre-dev): add market research and competitive analysis
 
 ### @prajwalart — QA & Testing / Deployer
 _Total commits: 5_
