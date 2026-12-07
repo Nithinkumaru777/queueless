@@ -8,7 +8,11 @@ if [ -d /usr/bin ]; then
   PATH="/usr/bin:/bin:$PATH"
 fi
 
-REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || cd "$(dirname "$0")/.." && pwd)"
+if git rev-parse --show-toplevel >/dev/null 2>&1; then
+  REPO_ROOT="$(git rev-parse --show-toplevel | tr -d '\r')"
+else
+  REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+fi
 WORKLOG_FILE="$REPO_ROOT/docs/scrum/DAILY_WORKLOG.md"
 TMP_SECTION="$(mktemp)"
 TMP_OUT="$(mktemp)"
