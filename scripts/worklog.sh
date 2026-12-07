@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Regenerates the per-member git commit log section inside docs/scrum/DAILY_WORKLOG.md
-# Usage: bash scripts/worklog.sh
+# Usage: bash scripts/worklog.sh  (or: sh scripts/worklog.sh)
 
-set -euo pipefail
+set -eu
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 WORKLOG_FILE="$REPO_ROOT/docs/scrum/DAILY_WORKLOG.md"
 TMP_SECTION="$(mktemp)"
 TMP_OUT="$(mktemp)"
