@@ -4,20 +4,28 @@
 # moves completed work to Done, and opens the Scrum PR into dev.
 #
 # Prerequisites:
-#   1. gh auth login (with `project`, `repo` scopes: gh auth refresh -s project,read:project)
-#   2. Collaborator write access on Nithinkumaru777/queueless (or target fork)
+#   gh auth login -s project,read:project,repo
 #
 # Usage: bash scripts/setup-github-board.sh
 
 set -eu
 
+if [ -d /usr/bin ]; then
+  PATH="/usr/bin:/bin:$PATH"
+fi
+if [ -d "/c/Program Files/GitHub CLI" ]; then
+  PATH="$PATH:/c/Program Files/GitHub CLI"
+fi
+
 REPO="Nithinkumaru777/queueless"
-OWNER="Nithinkumaru777"
+DEFAULT_PROJECT_OWNER="Nithinkumaru777"
 
 echo "==> Checking gh authentication..."
 gh auth status
+CURRENT_USER="$(gh api user --jq '.login')"
+echo "Authenticated as: $CURRENT_USER"
 
-echo "==> Creating role & sprint labels..."
+echo "==> Creating role labels..."
 create_label() {
   gh label create "$1" --repo "$REPO" --color "$2" --description "$3" --force >/dev/null
 }
@@ -42,27 +50,56 @@ ensure_milestone() {
       -f title="$title" \
       -f due_on="$due" \
       -f description="$desc" >/dev/null
+    echo "Created milestone: $title"
+  else
+    echo "Exists  milestone: $title (#$existing)"
   fi
 }
 ensure_milestone "Sprint 1" "2026-12-06T23:59:59Z" "Requirements, design system, React frontend (/client), mock adapter & API contract"
 ensure_milestone "Sprint 2" "2026-12-07T23:59:59Z" "Backend Express/MongoDB APIs (/server), JWT/RBAC, Socket.io rooms & integration"
 ensure_milestone "Sprint 3" "2026-12-08T23:59:59Z" "Pre-Dev docs, QA testing (/tests), deployment, Scrum docs & final demo"
 
-echo "==> Creating GitHub Project 'QueueLess Board'..."
-PROJECT_NUM="$(gh project list --owner "$OWNER" --format json --jq '.projects[] | select(.title=="QueueLess Board") | .number' 2>/dev/null || true)"
+echo "==> Creating or locating GitHub Project 'QueueLess Board'..."
+PROJECT_OWNER="$DEFAULT_PROJECT_OWNER"
+PROJECT_NUM="$(gh project list --owner "$PROJECT_OWNER" --format json --jq '.projects[] | select(.title=="QueueLess Board") | .number' 2>/dev/null || true)"
 if [[ -z "$PROJECT_NUM" ]]; then
-  PROJECT_NUM="$(gh project create --owner "$OWNER" --title "QueueLess Board" --format json --jq '.number')"
+  if PROJECT_NUM="$(gh project create --owner "$PROJECT_OWNER" --title "QueueLess Board" --format json --jq '.number' 2>/dev/null)"; then
+    echo "Created project under $PROJECT_OWNER (#$PROJECT_NUM)"
+  else
+    PROJECT_OWNER="$CURRENT_USER"
+    PROJECT_NUM="$(gh project list --owner "$PROJECT_OWNER" --format json --jq '.projects[] | select(.title=="QueueLess Board") | .number' 2>/dev/null || true)"
+    if [[ -z "$PROJECT_NUM" ]]; then
+      PROJECT_NUM="$(gh project create --owner "$PROJECT_OWNER" --title "QueueLess Board" --format json --jq '.number')"
+    fi
+    echo "Using project under $PROJECT_OWNER (#$PROJECT_NUM)"
+  fi
 fi
-echo "Project Number: $PROJECT_NUM"
 
-PROJECT_ID="$(gh project view "$PROJECT_NUM" --owner "$OWNER" --format json --jq '.id')"
+gh project link "$PROJECT_NUM" --owner "$PROJECT_OWNER" --repo "$REPO" >/dev/null 2>&1 || true
+PROJECT_ID="$(gh project view "$PROJECT_NUM" --owner "$PROJECT_OWNER" --format json --jq '.id')"
 
-echo "==> Ensuring Status field has Todo / In Progress / Review / Done..."
-STATUS_FIELD_JSON="$(gh project field-list "$PROJECT_NUM" --owner "$OWNER" --format json --jq '.fields[] | select(.name=="Status")')"
+echo "==> Configuring Status columns (Todo / In Progress / Review / Done)..."
+STATUS_FIELD_JSON="$(gh project field-list "$PROJECT_NUM" --owner "$PROJECT_OWNER" --format json --jq '.fields[] | select(.name=="Status")')"
 STATUS_FIELD_ID="$(printf '%s' "$STATUS_FIELD_JSON" | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(d.id);")"
 
-# Note: ProjectV2 single-select options can be updated via GraphQL if 'Review' is missing.
-echo "Status Field ID: $STATUS_FIELD_ID"
+HAS_REVIEW="$(printf '%s' "$STATUS_FIELD_JSON" | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log((d.options||[]).some(o=>o.name==='Review') ? 'yes' : 'no');")"
+if [[ "$HAS_REVIEW" != "yes" ]]; then
+  gh api graphql -f query='
+    mutation($fieldId: ID!) {
+      updateProjectV2Field(input: {
+        fieldId: $fieldId,
+        singleSelectOptions: [
+          { name: "Todo", color: GREEN, description: "Planned for sprint" },
+          { name: "In Progress", color: YELLOW, description: "Actively being built" },
+          { name: "Review", color: PURPLE, description: "PR open / awaiting review" },
+          { name: "Done", color: BLUE, description: "Merged into dev" }
+        ]
+      }) {
+        projectV2Field { ... on ProjectV2SingleSelectField { id } }
+      }
+    }' -f fieldId="$STATUS_FIELD_ID" >/dev/null || true
+  STATUS_FIELD_JSON="$(gh project field-list "$PROJECT_NUM" --owner "$PROJECT_OWNER" --format json --jq '.fields[] | select(.name=="Status")')"
+fi
 
 create_and_add_issue() {
   local id="$1"
@@ -89,7 +126,7 @@ create_and_add_issue() {
   fi
 
   local item_id
-  item_id="$(gh project item-add "$PROJECT_NUM" --owner "$OWNER" --url "$issue_url" --format json --jq '.id' 2>/dev/null || true)"
+  item_id="$(gh project item-add "$PROJECT_NUM" --owner "$PROJECT_OWNER" --url "$issue_url" --format json --jq '.id' 2>/dev/null || true)"
 
   if [[ "$target_status" == "Done" ]]; then
     gh issue close "$issue_url" --repo "$REPO" --reason completed >/dev/null || true
@@ -135,4 +172,4 @@ gh pr create --repo "$REPO" \
   --title "docs(scrum): add Sprint 0-3 Scrum artifacts, worklog script, demo script & final documentation" \
   --body "Adds complete Scrum Master deliverables under docs/scrum/, scripts/worklog.sh, scripts/setup-github-board.sh, and docs/FINAL_DOCUMENTATION.md targeting dev." || true
 
-echo "==> Done!"
+echo "==> Done! Project URL: https://github.com/users/$PROJECT_OWNER/projects/$PROJECT_NUM"
