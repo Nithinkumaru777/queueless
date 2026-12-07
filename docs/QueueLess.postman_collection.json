@@ -1,0 +1,420 @@
+{
+  "info": {
+    "_postman_id": "9f8c2a10-4b3e-4e7a-9c5d-queueless2026",
+    "name": "QueueLess — Bengaluru OPD Backend API",
+    "description": "Complete Postman v2.1 collection for QueueLess REST API matching docs/API_CONTRACT.md. Login/Register requests automatically store the returned JWT into the {{token}} collection variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "hospitalId", "value": "hosp_victoria", "type": "string" },
+    { "key": "departmentId", "value": "dept_victoria_a", "type": "string" },
+    { "key": "tokenId", "value": "", "type": "string" },
+    { "key": "userId", "value": "", "type": "string" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{token}}", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "00 · Health",
+      "item": [
+        {
+          "name": "GET /api/health",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "01 · Auth",
+      "item": [
+        {
+          "name": "POST /api/auth/register (Patient)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const data = pm.response.json();",
+                  "  if (data.token) pm.collectionVariables.set('token', data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kiran Kumar\",\n  \"email\": \"kiran.kumar@example.in\",\n  \"phone\": \"+91 98450 99881\",\n  \"password\": \"Demo@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "POST /api/auth/login (Patient Demo)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  if (data.token) pm.collectionVariables.set('token', data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"patient@queueless.in\",\n  \"password\": \"Demo@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "POST /api/auth/login (Staff Victoria Demo)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  if (data.token) pm.collectionVariables.set('token', data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"staff@queueless.in\",\n  \"password\": \"Demo@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "POST /api/auth/login (Admin Demo)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  if (data.token) pm.collectionVariables.set('token', data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@queueless.in\",\n  \"password\": \"Demo@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "GET /api/auth/me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 · Hospitals & Departments",
+      "item": [
+        {
+          "name": "GET /api/hospitals",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/hospitals"
+          }
+        },
+        {
+          "name": "GET /api/hospitals/:id",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/hospitals/{{hospitalId}}"
+          }
+        },
+        {
+          "name": "POST /api/hospitals (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sanjay Gandhi Institute of Trauma\",\n  \"nameKn\": \"ಸಂಜಯ್ ಗಾಂಧಿ ಆಸ್ಪತ್ರೆ\",\n  \"code\": \"BLR-SGI-06\",\n  \"area\": \"Byrasandra\",\n  \"address\": \"1st Block, Jayanagar East, Bengaluru 560011\",\n  \"phone\": \"080-2656-4516\"\n}"
+            },
+            "url": "{{baseUrl}}/hospitals"
+          }
+        },
+        {
+          "name": "PUT /api/hospitals/:id (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"080-2670-1155\"\n}"
+            },
+            "url": "{{baseUrl}}/hospitals/{{hospitalId}}"
+          }
+        },
+        {
+          "name": "DELETE /api/hospitals/:id (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/hospitals/{{hospitalId}}"
+          }
+        },
+        {
+          "name": "GET /api/hospitals/:id/departments",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/hospitals/{{hospitalId}}/departments"
+          }
+        },
+        {
+          "name": "POST /api/hospitals/:id/departments (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ophthalmology\",\n  \"nameKn\": \"ನೇತ್ರ ಚಿಕಿತ್ಸಾ ವಿಭಾಗ\",\n  \"prefix\": \"G\",\n  \"room\": \"Eye Wing · Room 102\",\n  \"avgServiceMins\": 6,\n  \"status\": \"open\"\n}"
+            },
+            "url": "{{baseUrl}}/hospitals/{{hospitalId}}/departments"
+          }
+        },
+        {
+          "name": "PUT /api/hospitals/:hospitalId/departments/:departmentId (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"avgServiceMins\": 7,\n  \"status\": \"open\"\n}"
+            },
+            "url": "{{baseUrl}}/hospitals/{{hospitalId}}/departments/{{departmentId}}"
+          }
+        },
+        {
+          "name": "DELETE /api/hospitals/:hospitalId/departments/:departmentId (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/hospitals/{{hospitalId}}/departments/{{departmentId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 · Patient Tokens",
+      "item": [
+        {
+          "name": "POST /api/tokens (Book Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const data = pm.response.json();",
+                  "  if (data._id) pm.collectionVariables.set('tokenId', data._id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"departmentId\": \"dept_victoria_b\"\n}"
+            },
+            "url": "{{baseUrl}}/tokens"
+          }
+        },
+        {
+          "name": "GET /api/tokens/me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/tokens/me"
+          }
+        },
+        {
+          "name": "PATCH /api/tokens/:id/cancel",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": "{{baseUrl}}/tokens/{{tokenId}}/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 · Staff Queue Control",
+      "item": [
+        {
+          "name": "GET /api/queue/:departmentId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/queue/{{departmentId}}"
+          }
+        },
+        {
+          "name": "POST /api/queue/:departmentId/next",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/queue/{{departmentId}}/next"
+          }
+        },
+        {
+          "name": "POST /api/queue/:departmentId/skip",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/queue/{{departmentId}}/skip"
+          }
+        },
+        {
+          "name": "POST /api/queue/:departmentId/recall",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/queue/{{departmentId}}/recall"
+          }
+        },
+        {
+          "name": "PATCH /api/queue/:departmentId/status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"paused\"\n}"
+            },
+            "url": "{{baseUrl}}/queue/{{departmentId}}/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 · Admin Management & Analytics",
+      "item": [
+        {
+          "name": "GET /api/admin/users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin/users"
+          }
+        },
+        {
+          "name": "POST /api/admin/staff",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const data = pm.response.json();",
+                  "  if (data._id) pm.collectionVariables.set('userId', data._id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nurse Suma K.\",\n  \"email\": \"suma.victoria@queueless.in\",\n  \"phone\": \"+91 98455 21098\",\n  \"password\": \"Staff@123\",\n  \"hospitalId\": \"hosp_victoria\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/staff"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/admin/users/{{userId}}"
+          }
+        },
+        {
+          "name": "GET /api/admin/stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin/stats"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 · Public TV Board",
+      "item": [
+        {
+          "name": "GET /api/public/board/:hospitalId",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/public/board/{{hospitalId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
