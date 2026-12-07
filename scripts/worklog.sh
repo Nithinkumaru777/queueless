@@ -4,8 +4,11 @@
 
 set -eu
 
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+if [ -d /usr/bin ]; then
+  PATH="/usr/bin:/bin:$PATH"
+fi
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || cd "$(dirname "$0")/.." && pwd)"
 WORKLOG_FILE="$REPO_ROOT/docs/scrum/DAILY_WORKLOG.md"
 TMP_SECTION="$(mktemp)"
 TMP_OUT="$(mktemp)"
