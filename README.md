@@ -100,9 +100,10 @@ npm run build
 
 ## 6. CIA-3 Team Roles
 
-| Member Name | SRN / Roll No. | Responsibility | Folder Scope |
+| Role | Member / GitHub | Responsibility | Folder Scope |
 | :--- | :--- | :--- | :--- |
-| **[Your Name — Frontend Lead]** | `[SRN-01]` | Complete React 18 UI/UX, animations, mock adapter, Socket client & API contract | `/client`, `/docs/API_CONTRACT.md` |
-| **[Teammate 2 — Backend Lead]** | `[SRN-02]` | Express REST API, MongoDB schemas, JWT auth, rolling ETA engine & Socket.io rooms | `/server` |
-| **[Teammate 3 — Database & Queue Logic]** | `[SRN-03]` | Hospital/Department seeders, aggregation pipelines for admin stats & concurrency | `/server` |
-| **[Teammate 4 — QA & Integration]** | `[SRN-04]` | API contract test suite, role guard testing & end-to-end verification | `/tests` |
+| **Frontend Lead** | `@Nithinkumaru777` *(Completed)* | React 18 UI/UX, animations, mock adapter, Socket client & API contract | `/client`, `/docs/API_CONTRACT.md` |
+| **Backend Lead** | `[Teammate — Backend]` *(Pending)* | Express REST API, MongoDB schemas, JWT auth, rolling ETA engine & Socket.io rooms | `/server` |
+| **Pre-Dev & Architecture Lead** | `[Teammate — Pre-Dev]` *(Pending)* | System architecture, ER diagrams, wireframes & requirement specifications | `/docs` |
+| **Scrum Master** | `[Teammate — Scrum]` *(Pending)* | Sprint planning, user stories, backlog tracking, standups & retrospectives | `/docs`, GitHub Issues |
+| **QA & Testing Lead** | `[Teammate — Tester]` *(Pending)* | API contract test suite, role guard testing & end-to-end verification | `/tests` |
