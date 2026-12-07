@@ -33,9 +33,9 @@
 
 ### Sprint 3 — Testing, Deployment, Documentation & Demo (Dec 7 – Dec 8, 2026)
 - **Planned**: 21 SP (`US-13` – `US-17`)
-- **Delivered (as of Dec 7)**: 18 SP (`US-13`, `US-14` via PR #23; `US-16` QA & CI via PR #8; `US-15` Pre-Dev docs via PR #25)
+- **Delivered (as of Dec 7)**: 18 SP (`US-13`, `US-14` via PR #23; `US-16` QA `49/49` passing & `90.32%` line coverage via PR #8 & PR #29; `US-15` Pre-Dev docs via PR #25)
 - **Remaining for Dec 8**: 3 SP
-  - `US-17` (3 SP): Live cloud URLs for `/client` (Vercel), `/server` (Render), and MongoDB Atlas (`@prajwalart` — `render.yaml`, `vercel.json`, `docs/DEPLOYMENT.md` ready)
+  - `US-17` (3 SP): Live Render backend URL + MongoDB Atlas wiring (`@prajwalart` — Vercel frontend `https://client-beta-snowy-64.vercel.app` is live; `render.yaml`, `vercel.json`, `docs/DEPLOYMENT.md` ready)
 - **Status**: **18 / 21 SP Delivered (In Progress — Nearly Complete Ahead of Dec 8)**
 
 ---
@@ -58,7 +58,7 @@ xychart-beta
     line "Actual Remaining" [86, 57, 3, 0]
 ```
 
-> **Burndown Insight**: Parallelizing frontend (`VITE_USE_MOCK=true`), backend (`docs/API_CONTRACT.md`), Scrum governance, Pre-Dev specs (`docs/pre-dev/`), and automated QA (`34 / 34` passing) burned **83 of 86 story points** by Dec 7, leaving only live cloud URL provisioning (`3 SP`) for Dec 8.
+> **Burndown Insight**: Parallelizing frontend (`VITE_USE_MOCK=true`), backend (`docs/API_CONTRACT.md`), Scrum governance, Pre-Dev specs (`docs/pre-dev/`), and automated QA (`49 / 49` passing, `90.32%` line coverage) burned **83 of 86 story points** by Dec 7, with Vercel frontend already live and only Render backend URL wiring (`3 SP`) left for Dec 8.
 
 ---
 
