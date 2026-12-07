@@ -1,19 +1,19 @@
 # QueueLess · ಬೆಂಗಳೂರು OPD Token Dispatch
 
-> **Backend Development — CIA-3 Project (Deadline: 8 Dec 2026)**
+> **CIA-3 Project (Deadline: 8 Dec 2026)**
 > Digital OPD token slips and railway-style split-flap waiting-hall boards for Bengaluru government hospitals.
-
----
 
 ## Live Deployment & Demo Accounts
 
-- **Live App (Vercel):** https://<your-queueless-app>.vercel.app *(see [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md))*
-- **Live API Health (Render):** https://<your-queueless-api>.onrender.com/api/health\n- **Password for all demo accounts:** Demo@123\n
+- **Live App (Vercel):** https://client-beta-snowy-64.vercel.app
+- **Deployment Guide:** [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md)
+- **Password for all demo accounts:** Demo@123
+
 | Role | Email | Password | Notes |
 | :--- | :--- | :--- | :--- |
 | **Patient** | patient@queueless.in | Demo@123 | Active slip A-050 at Victoria Hospital |
 | **Staff** | staff@queueless.in | Demo@123 | Scoped to Victoria Hospital OPD counters |
-| **Admin** | dmin@queueless.in | Demo@123 | Analytics charts, Hospitals/Depts CRUD & Staff provisioning |
+| **Admin** | admin@queueless.in | Demo@123 | Analytics charts, Hospitals/Depts CRUD & Staff provisioning |
 
 ---
 
