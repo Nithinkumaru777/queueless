@@ -183,7 +183,7 @@
 - **Story**: As the **Pre-Development Lead**, I want formal system architecture diagrams, ER diagram, data-flow diagrams, SRS, and wireframes in `docs/pre-dev/`, so that design decisions are documented before viva review.
 - **Priority**: Must Have
 - **Story Points**: 5
-- **Sprint**: Sprint 3 | **Owner**: `[Teammate — Pre-Dev]` | **Status**: Todo
+- **Sprint**: Sprint 3 | **Owner**: `@PRAJWAL-GS77` | **Status**: Todo
 - **Acceptance Criteria**:
   - [ ] Architecture, ER diagram (Users, Hospitals, Departments, Tokens), and DFD added under `docs/pre-dev/`.
   - [ ] PR opened from `docs/predev-*` into `dev`.
@@ -192,7 +192,7 @@
 - **Story**: As the **QA & Testing Lead**, I want automated API tests in `/tests` and a test report in `docs/testing/`, so that every endpoint, RBAC guard, `409 Conflict` rule, and Socket.io event in `API_CONTRACT.md` is verified.
 - **Priority**: Must Have
 - **Story Points**: 5
-- **Sprint**: Sprint 3 | **Owner**: `[Teammate — Tester]` | **Status**: Todo
+- **Sprint**: Sprint 3 | **Owner**: `@prajwalart` | **Status**: Todo
 - **Acceptance Criteria**:
   - [ ] Automated test suite in `/tests` verifies Auth, Patient Token booking/cancel, Staff hospital scope (`403`), and Admin CRUD.
   - [ ] Test execution summary and screenshots documented under `docs/testing/`.
@@ -201,7 +201,7 @@
 - **Story**: As the **Tester / Deployer**, I want `/server` deployed with MongoDB Atlas and `/client` deployed with `VITE_USE_MOCK=false`, so that evaluators can access a live production URL during the demo.
 - **Priority**: Should Have
 - **Story Points**: 3
-- **Sprint**: Sprint 3 | **Owner**: `[Teammate — Tester]` | **Status**: Todo
+- **Sprint**: Sprint 3 | **Owner**: `@prajwalart` | **Status**: Todo
 - **Acceptance Criteria**:
   - [ ] Backend live URL responds `200 OK` on `/api/health` and serves seeded Bengaluru hospitals.
   - [ ] Frontend live URL connects to backend REST & Socket.io with `CLIENT_URL` CORS configured.

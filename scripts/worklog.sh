@@ -60,8 +60,8 @@ append_member_commits() {
 append_member_commits "Nithin Kumar (\`@Nithinkumaru777\`) — Front-End Lead" "Nithinkumaru777|Nithin Kumar"
 append_member_commits "Shakeer S (\`@smshakeer2007\`) — Back-End Lead" "Shakeer S|smshakeer2007"
 append_member_commits "Sheshadri S (\`@Sheshadri4433\`) — Scrum Master" "Sheshadri S|Sheshadri4433"
-append_member_commits "[Teammate — Pre-Dev] — Pre-Development Lead" "Pre-Dev|predev"
-append_member_commits "[Teammate — Tester] — QA & Testing / Deployer" "Tester|QA"
+append_member_commits "@PRAJWAL-GS77 — Pre-Development Lead" "PRAJWAL-GS77|Prajwal G|Pre-Dev|predev"
+append_member_commits "@prajwalart — QA & Testing / Deployer" "prajwalart|Tester|QA"
 
 echo "<!-- AUTO-COMMITS:END -->" >> "$TMP_SECTION"
 

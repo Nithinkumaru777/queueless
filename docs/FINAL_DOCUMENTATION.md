@@ -32,9 +32,9 @@ QueueLess addresses all four gaps using an accessible, multilingual (**English /
 | :--- | :--- | :--- | :--- |
 | **Front-End Lead** | Nithin Kumar | `@Nithinkumaru777` | `/client` React 18 + Vite UI, *"The Token Slip"* design system, mock adapter, Socket.io client, `docs/API_CONTRACT.md`, `CONTRIBUTING.md`, `README.md` |
 | **Back-End Lead** | Shakeer S | `@smshakeer2007` | `/server` Express REST API, Mongoose models & partial unique indexes, JWT/RBAC/hospital-scope middleware, atomic `$inc` token engine, rolling ETA, Socket.io rooms, seed script, `docs/QueueLess.postman_collection.json`, `server/VIVA_NOTES.md` |
-| **Pre-Development Lead** | `[Teammate — Pre-Dev]` | `[Pending GitHub Handle]` | `docs/pre-dev/` — System architecture diagrams, ER diagram, DFDs, SRS, wireframes *(Pending PR)* |
+| **Pre-Development Lead** | `@PRAJWAL-GS77` | `@PRAJWAL-GS77` | `docs/pre-dev/` — System architecture diagrams, ER diagram, DFDs, SRS, wireframes *(Pending PR)* |
 | **Scrum Master** | Sheshadri S | `@Sheshadri4433` | `docs/scrum/*`, `scripts/worklog.sh`, `docs/FINAL_DOCUMENTATION.md`, GitHub Project Board (`QueueLess Board`), sprint tracking & demo coordination |
-| **QA & Testing / Deployer** | `[Teammate — Tester]` | `[Pending GitHub Handle]` | `/tests`, `docs/testing/` — Automated API contract & E2E test suite, test report, and cloud deployment *(Pending PR)* |
+| **QA & Testing / Deployer** | `@prajwalart` | `@prajwalart` | `/tests`, `docs/testing/` — Automated API contract & E2E test suite, test report, and cloud deployment *(Pending PR)* |
 
 ---
 
@@ -75,7 +75,7 @@ QueueLess was executed across **Sprint 0 (Setup)** and **Sprints 1–3 (Dec 5 �
 
 ## 6. Pre-Development & Architecture Docs (`docs/pre-dev/`)
 
-> **Status**: _Pending teammate PR (`docs/predev-*` → `dev`). Update links below once `[Teammate — Pre-Dev]` merges `docs/pre-dev/`._
+> **Status**: _Pending teammate PR (`docs/predev-*` → `dev`). Update links below once `@PRAJWAL-GS77` merges `docs/pre-dev/`._
 
 - [ ] **System Architecture Diagram**: `docs/pre-dev/ARCHITECTURE.md` *(pending push)*
 - [ ] **ER Diagram & Database Design**: `docs/pre-dev/ER_DIAGRAM.md` *(pending push)*
@@ -95,7 +95,7 @@ QueueLess was executed across **Sprint 0 (Setup)** and **Sprints 1–3 (Dec 5 �
 
 ## 8. QA Testing & Verification (`docs/testing/` & `/tests`)
 
-> **Status**: _Pending teammate PR (`test/*` → `dev`). Update results below once `[Teammate — Tester]` merges `/tests` and `docs/testing/`._
+> **Status**: _Pending teammate PR (`test/*` → `dev`). Update results below once `@prajwalart` merges `/tests` and `docs/testing/`._
 
 - [ ] **Automated API Test Suite**: [`tests/`](../tests/README.md) *(pending full suite push)*
 - [ ] **Test Execution Report**: `docs/testing/TEST_REPORT.md` *(pending push)*
@@ -109,7 +109,7 @@ QueueLess was executed across **Sprint 0 (Setup)** and **Sprints 1–3 (Dec 5 �
 
 ## 9. Deployment Links
 
-> **Status**: _Pending Sprint 3 deployment (`deploy/*`). Replace placeholders once `[Teammate — Tester]` deploys production builds._
+> **Status**: _Pending Sprint 3 deployment (`deploy/*`). Replace placeholders once `@prajwalart` deploys production builds._
 
 | Component | Platform | URL | Health / Verification |
 | :--- | :--- | :--- | :--- |

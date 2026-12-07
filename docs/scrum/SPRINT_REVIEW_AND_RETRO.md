@@ -35,9 +35,9 @@
 - **Planned**: 21 SP (`US-13` – `US-17`)
 - **Delivered (as of Dec 7)**: 8 SP (`US-13`, `US-14` on `docs/scrum-process` branch)
 - **Remaining for Dec 8**: 13 SP
-  - `US-15` (5 SP): Pre-Dev architecture, ER diagram, DFD, SRS in `docs/pre-dev/` (`[Teammate — Pre-Dev]`)
-  - `US-16` (5 SP): Automated API test suite in `/tests` & report in `docs/testing/` (`[Teammate — Tester]`)
-  - `US-17` (3 SP): Cloud deployment of `/client`, `/server`, and MongoDB Atlas (`[Teammate — Tester]`)
+  - `US-15` (5 SP): Pre-Dev architecture, ER diagram, DFD, SRS in `docs/pre-dev/` (`@PRAJWAL-GS77`)
+  - `US-16` (5 SP): Automated API test suite in `/tests` & report in `docs/testing/` (`@prajwalart`)
+  - `US-17` (3 SP): Cloud deployment of `/client`, `/server`, and MongoDB Atlas (`@prajwalart`)
 - **Status**: **8 / 21 SP Delivered (In Progress — On Track for Dec 8)**
 
 ---

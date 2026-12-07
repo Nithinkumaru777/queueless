@@ -123,9 +123,9 @@ create_and_add_issue "US-12" "Admin Hospitals CRUD, Departments CRUD & Staff pro
 # Sprint 3 (In Progress / Todo)
 create_and_add_issue "US-13" "Scrum governance, worklogs, viva notes & GitHub board" "See docs/scrum/PRODUCT_BACKLOG.md#us-13 (5 SP, Must Have)." "role:scrum" "Sprint 3" "Sheshadri4433" "Review"
 create_and_add_issue "US-14" "3-minute live demo script & FINAL_DOCUMENTATION.md" "See docs/scrum/PRODUCT_BACKLOG.md#us-14 (3 SP, Must Have)." "role:scrum" "Sprint 3" "Sheshadri4433" "Review"
-create_and_add_issue "US-15" "Pre-Dev architecture diagrams, ER diagram, DFD & SRS" "See docs/scrum/PRODUCT_BACKLOG.md#us-15 (5 SP, Must Have)." "role:pre-dev" "Sprint 3" "" "Todo"
-create_and_add_issue "US-16" "Automated API contract & role-guard test suite (/tests)" "See docs/scrum/PRODUCT_BACKLOG.md#us-16 (5 SP, Must Have)." "role:testing" "Sprint 3" "" "Todo"
-create_and_add_issue "US-17" "Cloud deployment (Client, Server & MongoDB Atlas)" "See docs/scrum/PRODUCT_BACKLOG.md#us-17 (3 SP, Should Have)." "role:testing" "Sprint 3" "" "Todo"
+create_and_add_issue "US-15" "Pre-Dev architecture diagrams, ER diagram, DFD & SRS" "See docs/scrum/PRODUCT_BACKLOG.md#us-15 (5 SP, Must Have)." "role:pre-dev" "Sprint 3" "PRAJWAL-GS77" "Todo"
+create_and_add_issue "US-16" "Automated API contract & role-guard test suite (/tests)" "See docs/scrum/PRODUCT_BACKLOG.md#us-16 (5 SP, Must Have)." "role:testing" "Sprint 3" "prajwalart" "Todo"
+create_and_add_issue "US-17" "Cloud deployment (Client, Server & MongoDB Atlas)" "See docs/scrum/PRODUCT_BACKLOG.md#us-17 (3 SP, Should Have)." "role:testing" "Sprint 3" "prajwalart" "Todo"
 create_and_add_issue "US-18" "Future: SMS/WhatsApp turn alerts & walk-in QR kiosk" "See docs/scrum/PRODUCT_BACKLOG.md#us-18 (2 SP, Deferred)." "role:patient" "Sprint 3" "" "Todo"
 
 echo "==> Opening Pull Request from docs/scrum-process into dev..."

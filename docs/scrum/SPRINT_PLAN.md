@@ -5,9 +5,9 @@
 > **Team (5 Members)**:
 > - **Front-End Lead**: Nithin Kumar (`@Nithinkumaru777`)
 > - **Back-End Lead**: Shakeer S (`@smshakeer2007`)
-> - **Pre-Development Lead**: `[Teammate — Pre-Dev]`
+> - **Pre-Development Lead**: `@PRAJWAL-GS77`
 > - **Scrum Master**: Sheshadri S (`@Sheshadri4433`)
-> - **QA & Testing / Deployer**: `[Teammate — Tester]`
+> - **QA & Testing / Deployer**: `@prajwalart`
 
 ---
 
@@ -100,9 +100,9 @@ Complete Scrum governance artifacts and GitHub board tracking, deliver Pre-Dev a
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
 | `US-13` | Scrum artifacts (`docs/scrum/*`), `scripts/worklog.sh` & GitHub Project Board | Scrum | `@Sheshadri4433` | Must Have | 5 | In Progress |
 | `US-14` | 3-minute `DEMO_SCRIPT.md` & unified `docs/FINAL_DOCUMENTATION.md` | Scrum | `@Sheshadri4433` | Must Have | 3 | In Progress |
-| `US-15` | Pre-Dev architecture diagrams, ER diagram, DFD & SRS (`docs/pre-dev/`) | Pre-Dev | `[Teammate — Pre-Dev]` | Must Have | 5 | Todo |
-| `US-16` | Automated API contract & role-guard test suite (`/tests` + `docs/testing/`) | QA | `[Teammate — Tester]` | Must Have | 5 | Todo |
-| `US-17` | Cloud deployment of `/server` (MongoDB Atlas) & `/client` + live URLs | Deploy | `[Teammate — Tester]` | Should Have | 3 | Todo |
+| `US-15` | Pre-Dev architecture diagrams, ER diagram, DFD & SRS (`docs/pre-dev/`) | Pre-Dev | `@PRAJWAL-GS77` | Must Have | 5 | Todo |
+| `US-16` | Automated API contract & role-guard test suite (`/tests` + `docs/testing/`) | QA | `@prajwalart` | Must Have | 5 | Todo |
+| `US-17` | Cloud deployment of `/server` (MongoDB Atlas) & `/client` + live URLs | Deploy | `@prajwalart` | Should Have | 3 | Todo |
 | **Total** | | | | | **21** | **8 In Progress / 13 Remaining** |
 
 ### Definition of Done (Sprint 3)
