@@ -5,6 +5,18 @@
 
 ---
 
+## Live Deployment & Demo Accounts
+
+- **Live App (Vercel):** https://<your-queueless-app>.vercel.app *(see [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md))*
+- **Live API Health (Render):** https://<your-queueless-api>.onrender.com/api/health\n- **Password for all demo accounts:** Demo@123\n
+| Role | Email | Password | Notes |
+| :--- | :--- | :--- | :--- |
+| **Patient** | patient@queueless.in | Demo@123 | Active slip A-050 at Victoria Hospital |
+| **Staff** | staff@queueless.in | Demo@123 | Scoped to Victoria Hospital OPD counters |
+| **Admin** | dmin@queueless.in | Demo@123 | Analytics charts, Hospitals/Depts CRUD & Staff provisioning |
+
+---
+
 ## 1. Problem Statement
 
 Every morning at major Bengaluru government hospitals—**Victoria Hospital (KR Market)**, **Bowring & Lady Curzon (Shivajinagar)**, **K.C. General (Malleshwaram)**, **Vani Vilas (Majestic)**, and **Jayanagar General Hospital**—outpatient (OPD) corridors fill hours before counters open. Patients, senior citizens, and parents with young children stand in crowded hallways with no visibility into how fast a department is moving or when their number will actually be called.
