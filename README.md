@@ -116,6 +116,6 @@ npm run build
 | :--- | :--- | :--- | :--- |
 | **Frontend Lead** | `@Nithinkumaru777` *(Completed)* | React 18 UI/UX, animations, mock adapter, Socket client & API contract | `/client`, `/docs/API_CONTRACT.md` |
 | **Backend Lead** | `@smshakeer2007` *(Completed)* | Express REST API, MongoDB schemas, JWT auth, rolling ETA engine & Socket.io rooms | `/server` |
-| **Pre-Dev & Architecture Lead** | `[Teammate — Pre-Dev]` *(Pending)* | System architecture, ER diagrams, wireframes & requirement specifications | `/docs` |
-| **Scrum Master** | `[Teammate — Scrum]` *(Pending)* | Sprint planning, user stories, backlog tracking, standups & retrospectives | `/docs`, GitHub Issues |
-| **QA & Testing Lead** | `[Teammate — Tester]` *(Pending)* | API contract test suite, role guard testing & end-to-end verification | `/tests` |
+| **Pre-Dev & Architecture Lead** | `@PRAJWAL-GS77` *(Pending)* | System architecture, ER diagrams, wireframes & requirement specifications | `/docs` |
+| **Scrum Master** | `@Sheshadri4433` *(Completed)* | Sprint planning, user stories, backlog tracking, standups & retrospectives | `/docs`, GitHub Issues |
+| **QA & Testing Lead** | `@prajwalart` *(Completed)* | API contract test suite, Vitest, Playwright E2E & CI/CD deployment setup | `/tests`, `.github/workflows` |
