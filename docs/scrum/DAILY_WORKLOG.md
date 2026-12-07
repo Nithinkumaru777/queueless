@@ -12,9 +12,9 @@
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
 | **Nithin Kumar** (`@Nithinkumaru777`) | Front-End Lead | Scoped 5 Bengaluru govt. hospitals & 3 roles; drafted UI wireframe direction & API schema plan. | 3.0 | _Committed at 00:00+ IST Dec 6 (`3f7e972`–`8afa4b1`)_ | None | Scaffold Vite + React 18 app, Tailwind Token Slip system, `API_CONTRACT.md` & role portals. |
 | **Shakeer S** (`@smshakeer2007`) | Back-End Lead | Studied OPD token lifecycle (`waiting`, `serving`, `done`, `skipped`, `cancelled`) and ETA rules. | 2.0 | _No commits yet_ | Waiting on `API_CONTRACT.md` | Review finalized `API_CONTRACT.md` and design Mongoose schemas. |
-| **`[Teammate — Pre-Dev]`** | Pre-Dev Lead | Gathered Bengaluru OPD workflow requirements & drafted initial entity list. | 2.0 | _Pending push_ | Confirming field names with leads | Draft architecture, ER diagram & SRS in `docs/pre-dev/`. |
+| **`@PRAJWAL-GS77`** | Pre-Dev Lead | Gathered Bengaluru OPD workflow requirements & drafted initial entity list. | 2.0 | _Pending push_ | Confirming field names with leads | Draft architecture, ER diagram & SRS in `docs/pre-dev/`. |
 | **Sheshadri S** (`@Sheshadri4433`) | Scrum Master | Defined 5-member role split, Sprint 0–3 timeline, MoSCoW prioritization & backlog outline. | 2.5 | _Initial planning offline; pushed Dec 7_ | None | Track Sprint 1 frontend velocity & prepare standup notes. |
-| **`[Teammate — Tester]`** | QA / Deployer | Reviewed test scope for Auth, RBAC, Token rules & MongoDB Atlas deployment options. | 1.5 | _Pending push_ | Waiting on `/server` endpoints | Build API contract test checklist from `API_CONTRACT.md`. |
+| **`@prajwalart`** | QA / Deployer | Reviewed test scope for Auth, RBAC, Token rules & MongoDB Atlas deployment options. | 1.5 | _Pending push_ | Waiting on `/server` endpoints | Build API contract test checklist from `API_CONTRACT.md`. |
 
 ---
 
@@ -24,9 +24,9 @@
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
 | **Nithin Kumar** (`@Nithinkumaru777`) | Front-End Lead | Built entire `/client` React 18 app (`FlapNumber`, `PerforatedTicket`, `LiveWaitRing`, Patient/Staff/Admin portals, TV Board `/board/:hospitalId`), `docs/API_CONTRACT.md`, mock adapter, bilingual EN/KN/HI UI & `README.md`. | 9.5 | **25 commits** (`3f7e972` .. `c5adcaa` — see Automated Commit Ledger below) | None | Add `CONTRIBUTING.md`, GitHub PR/issue templates & review backend PR. |
 | **Shakeer S** (`@smshakeer2007`) | Back-End Lead | Reviewed `docs/API_CONTRACT.md` (`00de6f0`), verified endpoint payloads & Socket.io room specs. | 3.0 | _Local branch work; pushed Dec 7_ | None | Implement Express server, Mongoose models, JWT/RBAC, Socket.io & seed script (`feature/backend-api`). |
-| **`[Teammate — Pre-Dev]`** | Pre-Dev Lead | Worked on ER diagram, DFD & architecture diagrams offline. | 2.5 | _Pending push_ | Academic overlap | Open `docs/predev-*` PR into `dev`. |
+| **`@PRAJWAL-GS77`** | Pre-Dev Lead | Worked on ER diagram, DFD & architecture diagrams offline. | 2.5 | _Pending push_ | Academic overlap | Open `docs/predev-*` PR into `dev`. |
 | **Sheshadri S** (`@Sheshadri4433`) | Scrum Master | Verified Sprint 1 mock-mode stories (`US-01`–`US-06`, 29/29 SP), logged Day 2 standup & sprint review notes. | 3.0 | _Compiled Sprint 1–2 docs; committed Dec 7_ | None | Commit & push all `docs/scrum/*` deliverables, `worklog.sh`, `FINAL_DOCUMENTATION.md` & set up GitHub board. |
-| **`[Teammate — Tester]`** | QA / Deployer | Mapped test cases for `POST /api/tokens` (`409` rule), staff scope (`403`), and admin CRUD. | 2.0 | _Pending push_ | Waiting on backend PR #2 | Run `/tests` against live `/server` and prepare deployment. |
+| **`@prajwalart`** | QA / Deployer | Mapped test cases for `POST /api/tokens` (`409` rule), staff scope (`403`), and admin CRUD. | 2.0 | _Pending push_ | Waiting on backend PR #2 | Run `/tests` against live `/server` and prepare deployment. |
 
 ---
 
@@ -36,9 +36,9 @@
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
 | **Nithin Kumar** (`@Nithinkumaru777`) | Front-End Lead | Added `CONTRIBUTING.md`, `.github/` templates, updated `README.md` team table, merged PR #2 (`feature/backend-api` → `dev`). | 3.5 | **4 commits + PR #2 merge** (`60463a0`, `2164be9`, `39e62b7`, `3536898`, `35ec0aa` — see ledger) | None | Smoke-test live mode (`VITE_USE_MOCK=false`) & support Dec 8 demo. |
 | **Shakeer S** (`@smshakeer2007`) | Back-End Lead | Implemented `/server` models, JWT/RBAC/hospital-scope middleware, atomic `$inc` token issuance, rolling ETA, Socket.io rooms, seed script, `server/VIVA_NOTES.md`, Postman collection & root `concurrently` script (PR #2). | 8.0 | **8 commits** (`4ccf360` .. `38ef7d2` — see ledger) | None | Verify MongoDB Atlas seed & support backend viva defense. |
-| **`[Teammate — Pre-Dev]`** | Pre-Dev Lead | Finalizing `docs/pre-dev/` architecture, ERD & SRS deliverables. | 3.0 | _Pending push_ | Needs PR opened into `dev` | Merge `docs/predev-*` PR before Dec 8 freeze. |
+| **`@PRAJWAL-GS77`** | Pre-Dev Lead | Finalizing `docs/pre-dev/` architecture, ERD & SRS deliverables. | 3.0 | _Pending push_ | Needs PR opened into `dev` | Merge `docs/predev-*` PR before Dec 8 freeze. |
 | **Sheshadri S** (`@Sheshadri4433`) | Scrum Master | Created `docs/scrum/` suite (`PRODUCT_BACKLOG.md`, `SPRINT_PLAN.md`, `DAILY_WORKLOG.md`, `STANDUPS.md`, `SPRINT_REVIEW_AND_RETRO.md`, `DEMO_SCRIPT.md`, `VIVA_NOTES.md`), `scripts/worklog.sh`, `scripts/setup-github-board.sh`, and `docs/FINAL_DOCUMENTATION.md`. | 5.0 | _See `Sheshadri S` in Automated Commit Ledger below_ | Repo push permission (`403` for `@Sheshadri4433`) & `gh auth login` | Sync GitHub board after collaborator invite, merge `docs/scrum-process` → `dev`, and run final demo rehearsal. |
-| **`[Teammate — Tester]`** | QA / Deployer | Setting up API contract tests in `/tests` and cloud hosting config. | 3.0 | _Pending push_ | Needs MongoDB Atlas & deploy URLs | Merge `test/*` & `deploy/*` PRs, update `docs/testing/` & `FINAL_DOCUMENTATION.md`. |
+| **`@prajwalart`** | QA / Deployer | Setting up API contract tests in `/tests` and cloud hosting config. | 3.0 | _Pending push_ | Needs MongoDB Atlas & deploy URLs | Merge `test/*` & `deploy/*` PRs, update `docs/testing/` & `FINAL_DOCUMENTATION.md`. |
 
 ---
 
@@ -48,16 +48,16 @@
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
 | **Nithin Kumar** (`@Nithinkumaru777`) | Front-End Lead | _Planned_: Final live-mode integration check & UI walkthrough during CIA-3 demo. | TBD | _Pending_ | None | Archive release tag on `main` |
 | **Shakeer S** (`@smshakeer2007`) | Back-End Lead | _Planned_: Production API/Socket verification & backend viva defense. | TBD | _Pending_ | None | Archive release tag on `main` |
-| **`[Teammate — Pre-Dev]`** | Pre-Dev Lead | _Planned_: Merge `docs/pre-dev/` PR into `dev` & verify architecture links. | TBD | _Pending_ | None | Viva presentation |
+| **`@PRAJWAL-GS77`** | Pre-Dev Lead | _Planned_: Merge `docs/pre-dev/` PR into `dev` & verify architecture links. | TBD | _Pending_ | None | Viva presentation |
 | **Sheshadri S** (`@Sheshadri4433`) | Scrum Master | _Planned_: Final `bash scripts/worklog.sh` refresh, update `FINAL_DOCUMENTATION.md` with test/deploy URLs, merge `dev` → `main` & lead 3-min demo. | TBD | _Pending_ | Pending Pre-Dev & QA PRs | Final CIA-3 submission |
-| **`[Teammate — Tester]`** | QA / Deployer | _Planned_: Merge `/tests` & `docs/testing/` report, verify deployed URLs & final smoke test. | TBD | _Pending_ | None | Monitor live demo URLs |
+| **`@prajwalart`** | QA / Deployer | _Planned_: Merge `/tests` & `docs/testing/` report, verify deployed URLs & final smoke test. | TBD | _Pending_ | None | Monitor live demo URLs |
 
 ---
 
 <!-- AUTO-COMMITS:START -->
 ## Automated Commit Ledger (Generated via `scripts/worklog.sh`)
 
-> Last generated: 2026-12-07 12:22 IST from `git log HEAD --no-merges --author=...`
+> Last generated: 2026-12-07 13:28 IST from `git log HEAD --no-merges --author=...`
 
 ### Nithin Kumar (`@Nithinkumaru777`) — Front-End Lead
 _Total commits: 29_
@@ -105,8 +105,10 @@ _Total commits: 8_
 - `4ccf360` (2026-12-07) — chore(server): scaffold Express server package, config, and utilities
 
 ### Sheshadri S (`@Sheshadri4433`) — Scrum Master
-_Total commits: 15_
+_Total commits: 17_
 
+- `986e85c` (2026-12-07) — docs(scrum): assign @PRAJWAL-GS77 (Pre-Dev) and @prajwalart (QA/Deploy)
+- `759ad52` (2026-12-07) — docs(scrum): final daily worklog ledger refresh
 - `3d52bb7` (2026-12-07) — docs(scrum): align daily worklog commit counts with git log
 - `b5222f7` (2026-12-07) — docs(scrum): populate daily worklog commit ledger via worklog.sh
 - `9a3d27e` (2026-12-07) — fix(scrum): fix REPO_ROOT resolution in worklog.sh
@@ -123,10 +125,10 @@ _Total commits: 15_
 - `64c290e` (2026-12-07) — docs(scrum): add sprint 0-3 plan with goals, owners, and DoD
 - `d7fd2d5` (2026-12-07) — docs(scrum): add prioritized product backlog with MoSCoW and story points
 
-### [Teammate — Pre-Dev] — Pre-Development Lead
+### @PRAJWAL-GS77 — Pre-Development Lead
 - _No commits recorded on current branch yet._
 
-### [Teammate — Tester] — QA & Testing / Deployer
+### @prajwalart — QA & Testing / Deployer
 - _No commits recorded on current branch yet._
 
 <!-- AUTO-COMMITS:END -->
