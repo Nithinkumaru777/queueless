@@ -13,9 +13,9 @@
 | :--- | :--- | :---: | :---: | :--- |
 | **Sprint 1** (Dec 5–6) | `US-01` – `US-06` | 29 | 29 | Done |
 | **Sprint 2** (Dec 6–7) | `US-07` – `US-12` | 36 | 36 | Done |
-| **Sprint 3** (Dec 7–8) | `US-13` – `US-17` | 21 | 8 | In Progress |
+| **Sprint 3** (Dec 7–8) | `US-13` – `US-17` | 21 | 13 | In Progress |
 | **Future / Deferred** | `US-18` | 2 *(uncommitted)* | 0 | Deferred |
-| **Total (Committed)** | **17 stories** | **86** | **73** | **84.9% Complete** |
+| **Total (Committed)** | **17 stories** | **86** | **78** | **90.7% Complete** |
 
 ---
 
@@ -163,21 +163,21 @@
 - **Story**: As the **Scrum Master**, I want structured backlog, sprint plans, daily worklogs (with an automated `scripts/worklog.sh`), standups, sprint reviews/retros, viva notes, and a GitHub Project board with milestones and labeled issues, so that team progress and accountability are transparent for CIA-3 evaluation.
 - **Priority**: Must Have
 - **Story Points**: 5
-- **Sprint**: Sprint 3 | **Owner**: Sheshadri S (`@Sheshadri4433`) | **Status**: In Progress
+- **Sprint**: Sprint 3 | **Owner**: Sheshadri S (`@Sheshadri4433`) | **Status**: Done
 - **Acceptance Criteria**:
   - [x] `docs/scrum/` contains `PRODUCT_BACKLOG.md`, `SPRINT_PLAN.md`, `DAILY_WORKLOG.md`, `STANDUPS.md`, `SPRINT_REVIEW_AND_RETRO.md`, and `VIVA_NOTES.md`.
   - [x] `scripts/worklog.sh` regenerates per-member commit logs from `git log --author`.
-  - [ ] GitHub Project `"QueueLess Board"`, Milestones `Sprint 1–3`, and story issues created and synced with `dev`.
+  - [x] GitHub Project `"QueueLess Board"`, Milestones `Sprint 1–3`, and story issues created and synced with `dev`.
 
 ### `US-14` — Live 3-Minute Demo Script & Final Documentation Assembly
 - **Story**: As the **Scrum Master**, I want a timed 3-minute `DEMO_SCRIPT.md` and a unified `docs/FINAL_DOCUMENTATION.md` indexing all team deliverables, so that the team delivers a cohesive CIA-3 presentation and submission.
 - **Priority**: Must Have
 - **Story Points**: 3
-- **Sprint**: Sprint 3 | **Owner**: Sheshadri S (`@Sheshadri4433`) | **Status**: In Progress
+- **Sprint**: Sprint 3 | **Owner**: Sheshadri S (`@Sheshadri4433`) | **Status**: Done
 - **Acceptance Criteria**:
   - [x] `docs/scrum/DEMO_SCRIPT.md` covers Public/TV Board, Patient, Staff, and Admin flows with live Socket.io updates in 3 minutes.
   - [x] `docs/FINAL_DOCUMENTATION.md` assembles abstract, problem statement, architecture, Scrum process, worklog, and clearly marked placeholders for pending Pre-Dev and QA/Deploy links.
-  - [ ] PR from `docs/scrum-process` opened against `dev`.
+  - [x] PR #23 from `docs/scrum-process` merged into `dev` and `main`.
 
 ### `US-15` — Pre-Dev System Architecture, ER Diagram & SRS
 - **Story**: As the **Pre-Development Lead**, I want formal system architecture diagrams, ER diagram, data-flow diagrams, SRS, and wireframes in `docs/pre-dev/`, so that design decisions are documented before viva review.
@@ -192,16 +192,16 @@
 - **Story**: As the **QA & Testing Lead**, I want automated API tests in `/tests` and a test report in `docs/testing/`, so that every endpoint, RBAC guard, `409 Conflict` rule, and Socket.io event in `API_CONTRACT.md` is verified.
 - **Priority**: Must Have
 - **Story Points**: 5
-- **Sprint**: Sprint 3 | **Owner**: `@prajwalart` | **Status**: Todo
+- **Sprint**: Sprint 3 | **Owner**: `@prajwalart` | **Status**: Done
 - **Acceptance Criteria**:
-  - [ ] Automated test suite in `/tests` verifies Auth, Patient Token booking/cancel, Staff hospital scope (`403`), and Admin CRUD.
-  - [ ] Test execution summary and screenshots documented under `docs/testing/`.
+  - [x] Automated test suite (`server/tests/`, `client/src/tests/`, `tests/e2e/queueless.spec.js`) verifies Auth, Patient Token booking/cancel (`409`), Staff hospital scope (`403`), Admin CRUD, and live Socket.io updates (`34 / 34` passed).
+  - [x] Test execution summary (`docs/testing/TEST_REPORT.md`) and Playwright screenshots (`tests/e2e/screenshots/`) merged via PR #8.
 
 ### `US-17` — Cloud Deployment (Frontend, Backend & MongoDB Atlas)
 - **Story**: As the **Tester / Deployer**, I want `/server` deployed with MongoDB Atlas and `/client` deployed with `VITE_USE_MOCK=false`, so that evaluators can access a live production URL during the demo.
 - **Priority**: Should Have
 - **Story Points**: 3
-- **Sprint**: Sprint 3 | **Owner**: `@prajwalart` | **Status**: Todo
+- **Sprint**: Sprint 3 | **Owner**: `@prajwalart` | **Status**: In Progress
 - **Acceptance Criteria**:
   - [ ] Backend live URL responds `200 OK` on `/api/health` and serves seeded Bengaluru hospitals.
   - [ ] Frontend live URL connects to backend REST & Socket.io with `CLIENT_URL` CORS configured.

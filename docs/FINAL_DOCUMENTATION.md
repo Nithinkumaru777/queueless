@@ -69,7 +69,7 @@ QueueLess was executed across **Sprint 0 (Setup)** and **Sprints 1–3 (Dec 5 �
 ### Velocity Snapshot (as of 7 Dec 2026)
 - **Sprint 1 (Dec 5–6)**: `29 / 29 SP` delivered (`100%` — Frontend & API Contract)
 - **Sprint 2 (Dec 6–7)**: `36 / 36 SP` delivered (`100%` — Backend APIs, Sockets & Integration via PR #2)
-- **Sprint 3 (Dec 7–8)**: `8 / 21 SP` delivered (`US-13`, `US-14` Scrum & Docs); `13 SP` remaining (`US-15` Pre-Dev, `US-16` QA, `US-17` Deployment)
+- **Sprint 3 (Dec 7–8)**: `13 / 21 SP` delivered (`US-13`, `US-14` Scrum & Docs via PR #23; `US-16` Full Test Suite & CI via PR #8); `8 SP` remaining (`US-15` Pre-Dev, `US-17` Live Deployment URLs)
 
 ---
 
@@ -93,29 +93,32 @@ QueueLess was executed across **Sprint 0 (Setup)** and **Sprints 1–3 (Dec 5 �
 
 ---
 
-## 8. QA Testing & Verification (`docs/testing/` & `/tests`)
+## 8. QA Testing & Verification (`docs/testing/`, `/server/tests`, `/client/src/tests`, `/tests`)
 
-> **Status**: _Pending teammate PR (`test/*` → `dev`). Update results below once `@prajwalart` merges `/tests` and `docs/testing/`._
+> **Status**: _Completed & merged into `dev` and `main` via PR #8 (`test/full-suite`) by `@prajwalart` (`34 / 34` checks passing, `100%` pass rate; `82.17%` backend statement coverage)._
 
-- [ ] **Automated API Test Suite**: [`tests/`](../tests/README.md) *(pending full suite push)*
-- [ ] **Test Execution Report**: `docs/testing/TEST_REPORT.md` *(pending push)*
-- [ ] **Role & Security Checklist**:
-  - [ ] Auth (`/api/auth/register`, `/login`, `/me`) & `401` expiry redirect
-  - [ ] Patient one-active-token-per-department `409 Conflict`
-  - [ ] Staff cross-hospital access `403 Forbidden`
-  - [ ] Live Socket.io `queue:update` & `token:called` propagation
+- **Test Plan & Report**: [`docs/testing/TEST_PLAN.md`](./testing/TEST_PLAN.md) · [`docs/testing/TEST_REPORT.md`](./testing/TEST_REPORT.md) · [`docs/testing/VIVA_NOTES.md`](./testing/VIVA_NOTES.md)
+- **Backend API & Integration (Jest + Supertest + `mongodb-memory-server`)**: `server/tests/` (`21 / 21` passed)
+- **Frontend Unit & Component (Vitest + React Testing Library)**: `client/src/tests/` (`10 / 10` passed + Vite build)
+- **End-to-End Full Stack (Playwright Chromium + Socket.io)**: [`tests/e2e/queueless.spec.js`](../tests/e2e/queueless.spec.js) (`2 / 2` passed, with screenshots in `tests/e2e/screenshots/`)
+- **GitHub Actions CI**: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
+- **Verified Role & Security Checklist**:
+  - [x] Auth (`/api/auth/register`, `/login`, `/me`) & `401` expiry redirect
+  - [x] Patient one-active-token-per-department `409 Conflict`
+  - [x] Staff cross-hospital access `403 Forbidden`
+  - [x] Live Socket.io `queue:update` & `token:called` propagation
 
 ---
 
 ## 9. Deployment Links
 
-> **Status**: _Pending Sprint 3 deployment (`deploy/*`). Replace placeholders once `@prajwalart` deploys production builds._
+> **Status**: _Deployment configs (`render.yaml`, `client/vercel.json`, [`docs/DEPLOYMENT.md`](./DEPLOYMENT.md)) merged via PR #8. Replace placeholder URLs once `@prajwalart` provisions live Render/Vercel/Atlas instances._
 
 | Component | Platform | URL | Health / Verification |
 | :--- | :--- | :--- | :--- |
-| **Frontend Client** | _[Vercel / Netlify — Pending]_ | `[PENDING_FRONTEND_URL]` | `VITE_USE_MOCK=false` |
-| **Backend API & Socket.io** | _[Render / Railway — Pending]_ | `[PENDING_BACKEND_URL]` | `GET /api/health` → `200 OK` |
-| **Database** | _[MongoDB Atlas — Pending]_ | _Managed Atlas Cluster (URI in server env only)_ | Seeded via `npm run seed` |
+| **Frontend Client** | Vercel ([`client/vercel.json`](../client/vercel.json)) | `[PENDING_FRONTEND_URL]` | `VITE_USE_MOCK=false` |
+| **Backend API & Socket.io** | Render ([`render.yaml`](../render.yaml)) | `[PENDING_BACKEND_URL]` | `GET /api/health` → `200 OK` |
+| **Database** | MongoDB Atlas (M0) | _Managed Atlas Cluster (URI in server env only)_ | Seeded via `npm run seed` |
 
 ---
 

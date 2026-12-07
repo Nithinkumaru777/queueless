@@ -33,12 +33,11 @@
 
 ### Sprint 3 — Testing, Deployment, Documentation & Demo (Dec 7 – Dec 8, 2026)
 - **Planned**: 21 SP (`US-13` – `US-17`)
-- **Delivered (as of Dec 7)**: 8 SP (`US-13`, `US-14` on `docs/scrum-process` branch)
-- **Remaining for Dec 8**: 13 SP
+- **Delivered (as of Dec 7)**: 13 SP (`US-13`, `US-14` via PR #23; `US-16` full Jest/Vitest/Playwright suite & `docs/testing/TEST_REPORT.md` via PR #8)
+- **Remaining for Dec 8**: 8 SP
   - `US-15` (5 SP): Pre-Dev architecture, ER diagram, DFD, SRS in `docs/pre-dev/` (`@PRAJWAL-GS77`)
-  - `US-16` (5 SP): Automated API test suite in `/tests` & report in `docs/testing/` (`@prajwalart`)
-  - `US-17` (3 SP): Cloud deployment of `/client`, `/server`, and MongoDB Atlas (`@prajwalart`)
-- **Status**: **8 / 21 SP Delivered (In Progress — On Track for Dec 8)**
+  - `US-17` (3 SP): Live cloud URLs for `/client` (Vercel), `/server` (Render), and MongoDB Atlas (`@prajwalart` — `render.yaml`, `vercel.json`, `docs/DEPLOYMENT.md` ready)
+- **Status**: **13 / 21 SP Delivered (In Progress — On Track for Dec 8)**
 
 ---
 
@@ -48,19 +47,19 @@
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | **Dec 5** | Sprint 0 Done / Sprint 1 Start | 86 | 86 | 0 | Repo scaffold & role alignment |
 | **Dec 6** | Sprint 1 Done / Sprint 2 Start | 57 | 57 | 29 | `US-01` – `US-06` (Frontend + API Contract) |
-| **Dec 7** | Sprint 2 Done + Scrum Docs | 28 | 13 | 44 | `US-07` – `US-12` (Backend) + `US-13` – `US-14` (Scrum) |
-| **Dec 8** | Sprint 3 Target Closeout | 0 | 0 *(target)* | 13 *(planned)* | `US-15` (Pre-Dev), `US-16` (QA), `US-17` (Deploy) |
+| **Dec 7** | Sprint 2 + Scrum + QA Done | 28 | 8 | 49 | `US-07` – `US-12` (Backend), `US-13` – `US-14` (Scrum), `US-16` (QA) |
+| **Dec 8** | Sprint 3 Target Closeout | 0 | 0 *(target)* | 8 *(planned)* | `US-15` (Pre-Dev), `US-17` (Live Deploy URLs) |
 
 ```mermaid
 xychart-beta
     title "QueueLess Release Burndown (Story Points Remaining)"
-    x-axis ["Dec 5 (Start)", "Dec 6 (S1 End)", "Dec 7 (S2+Scrum)", "Dec 8 (Deadline)"]
+    x-axis ["Dec 5 (Start)", "Dec 6 (S1 End)", "Dec 7 (S2+Scrum+QA)", "Dec 8 (Deadline)"]
     y-axis "Remaining Story Points" 0 --> 90
     line "Ideal Burndown" [86, 57, 28, 0]
-    line "Actual Remaining" [86, 57, 13, 0]
+    line "Actual Remaining" [86, 57, 8, 0]
 ```
 
-> **Burndown Insight**: Parallelizing frontend (via `VITE_USE_MOCK=true`) and backend (via `docs/API_CONTRACT.md`) allowed the team to burn 73 of 86 story points by Dec 7, staying ahead of the ideal line going into the Dec 8 testing and deployment freeze.
+> **Burndown Insight**: Parallelizing frontend (via `VITE_USE_MOCK=true`), backend (via `docs/API_CONTRACT.md`), Scrum governance, and automated QA (`34 / 34` passing) allowed the team to burn 78 of 86 story points by Dec 7, staying well ahead of the ideal line going into the Dec 8 deadline.
 
 ---
 
