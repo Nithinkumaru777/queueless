@@ -97,11 +97,11 @@ QueueLess was executed across **Sprint 0 (Setup)** and **Sprints 1–3 (Dec 5 �
 
 ## 8. QA Testing & Verification (`docs/testing/`, `/server/tests`, `/client/src/tests`, `/tests`)
 
-> **Status**: _Completed & merged into `dev` and `main` via PR #8 (`test/full-suite`) by `@prajwalart` (`34 / 34` checks passing, `100%` pass rate; `82.17%` backend statement coverage)._
+> **Status**: _Completed & merged into `dev` and `main` via PR #8 & PR #29 (`test/full-suite`, `test/qa-coverage-boost`) by `@prajwalart` (`49 / 49` checks passing, `100%` pass rate; `88.61%` statement / `90.32%` line backend coverage)._
 
 - **Test Plan & Report**: [`docs/testing/TEST_PLAN.md`](./testing/TEST_PLAN.md) · [`docs/testing/TEST_REPORT.md`](./testing/TEST_REPORT.md) · [`docs/testing/VIVA_NOTES.md`](./testing/VIVA_NOTES.md)
-- **Backend API & Integration (Jest + Supertest + `mongodb-memory-server`)**: `server/tests/` (`21 / 21` passed)
-- **Frontend Unit & Component (Vitest + React Testing Library)**: `client/src/tests/` (`10 / 10` passed + Vite build)
+- **Backend API & Integration (Jest + Supertest + `mongodb-memory-server`)**: `server/tests/` (`32 / 32` passed)
+- **Frontend Unit & Component (Vitest + React Testing Library)**: `client/src/tests/` (`14 / 14` passed + Vite build)
 - **End-to-End Full Stack (Playwright Chromium + Socket.io)**: [`tests/e2e/queueless.spec.js`](../tests/e2e/queueless.spec.js) (`2 / 2` passed, with screenshots in `tests/e2e/screenshots/`)
 - **GitHub Actions CI**: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
 - **Verified Role & Security Checklist**:
@@ -114,11 +114,11 @@ QueueLess was executed across **Sprint 0 (Setup)** and **Sprints 1–3 (Dec 5 �
 
 ## 9. Deployment Links
 
-> **Status**: _Deployment configs (`render.yaml`, `client/vercel.json`, [`docs/DEPLOYMENT.md`](./DEPLOYMENT.md)) merged via PR #8. Replace placeholder URLs once `@prajwalart` provisions live Render/Vercel/Atlas instances._
+> **Status**: _Frontend deployed live on Vercel (`9afed04`); Render backend + MongoDB Atlas instructions ready in [`docs/DEPLOYMENT.md`](./DEPLOYMENT.md) (`render.yaml`, `client/vercel.json`). Replace Render placeholder once live backend service URL is finalized._
 
 | Component | Platform | URL | Health / Verification |
 | :--- | :--- | :--- | :--- |
-| **Frontend Client** | Vercel ([`client/vercel.json`](../client/vercel.json)) | `[PENDING_FRONTEND_URL]` | `VITE_USE_MOCK=false` |
+| **Frontend Client** | Vercel ([`client/vercel.json`](../client/vercel.json)) | [https://client-beta-snowy-64.vercel.app](https://client-beta-snowy-64.vercel.app) | Live production deploy (`9afed04`) |
 | **Backend API & Socket.io** | Render ([`render.yaml`](../render.yaml)) | `[PENDING_BACKEND_URL]` | `GET /api/health` → `200 OK` |
 | **Database** | MongoDB Atlas (M0) | _Managed Atlas Cluster (URI in server env only)_ | Seeded via `npm run seed` |
 
