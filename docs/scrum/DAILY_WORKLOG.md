@@ -57,5 +57,74 @@
 <!-- AUTO-COMMITS:START -->
 ## Automated Commit Ledger (Generated via `scripts/worklog.sh`)
 
-> Run `bash scripts/worklog.sh` to populate this section from `git log --author`.
+> Last generated: 2026-12-07 12:21 IST from `git log HEAD --no-merges --author=...`
+
+### Nithin Kumar (`@Nithinkumaru777`) — Front-End Lead
+_Total commits: 29_
+
+- `35ec0aa` (2026-12-07) — docs(readme): credit @smshakeer2007 as Backend Lead
+- `39e62b7` (2026-12-07) — docs(readme): align CIA-3 team table with 5-member role split
+- `2164be9` (2026-12-07) — chore(github): add pull request template and bug/user-story issue templates
+- `60463a0` (2026-12-07) — docs: add CONTRIBUTING.md with branch naming, commit rules, and PR workflow
+- `c5adcaa` (2026-12-06) — style(client): clinical hospital theme and English/Kannada/Hindi language picker
+- `46ed4aa` (2026-12-06) — fix(client): enforce staff hospital scope in mock queue ops and join socket rooms for live updates
+- `a3f0283` (2026-12-06) — docs: add root README with problem statement, role features, setup, and team table
+- `ffce0ed` (2026-12-06) — fix(client): gate mobile vibration on user gesture and refine TV split-flap sizing
+- `5f8b2be` (2026-12-06) — refactor(client): rename audio context helper for clean lexicon compliance
+- `20a6bdd` (2026-12-06) — perf(client): add route-level lazy code splitting and vendor Rollup chunks
+- `ef17e9b` (2026-12-06) — feat(client): wire React Router v6 role portals, providers, and 404 counter slip
+- `de57874` (2026-12-06) — feat(client): build Admin portal with Recharts analytics and Hospitals/Staff CRUD
+- `542ba9e` (2026-12-06) — feat(client): build Staff OPD Console with Spacebar Call Next, Skip, Recall, and Pause
+- `b2982fd` (2026-12-06) — feat(client): build Patient portal with perforated slip, Leave-Home alert, and 3-step booking
+- `e18c8cb` (2026-12-06) — feat(client): build Login and Register counter pass pages with demo stamps
+- `71a02ab` (2026-12-06) — feat(client): build Hospitals directory with area filters and TV Waiting Hall Board
+- `d142eae` (2026-12-06) — feat(client): build Landing page with flap headline, live ticker, and GSAP printing slip
+- `c36979e` (2026-12-06) — feat(client): add Lenis + GSAP ScrollTrigger shell, Navbar, Footer, and route wipes
+- `69c7392` (2026-12-06) — feat(client): build FormField, LiveWaitRing, TiltCard, and PerforatedTicket
+- `6f50035` (2026-12-06) — feat(client): build MagneticButton, CustomCursor, RubberStamp, and AnimatedIcons
+- `fa8c64f` (2026-12-06) — feat(client): build FlapNumber railway split-flap tile and CountUpNumber
+- `c6e9fb5` (2026-12-06) — feat(client): add AuthContext, ProtectedRoute, TicketSkeleton, and slip toasts
+- `00de6f0` (2026-12-06) — docs(api): write complete REST and Socket.io API_CONTRACT.md
+- `9c453f6` (2026-12-06) — feat(client): implement unified API client, mock adapter, and live socket service
+- `41b06a1` (2026-12-06) — feat(client): add Bangalore hospital seed data and persistent mock store
+- `1ff67c7` (2026-12-06) — feat(client): add bilingual EN/Kannada i18n context and Web Audio station chime
+- `a7880e2` (2026-12-06) — style(client): configure Token Slip Tailwind palette, noise grain, and perforations
+- `8afa4b1` (2026-12-06) — feat(client): scaffold Vite + React 18 app, fonts, and env config
+- `3f7e972` (2026-12-06) — chore: initialize repo layout, gitignore, and team folder placeholders
+
+### Shakeer S (`@smshakeer2007`) — Back-End Lead
+_Total commits: 8_
+
+- `38ef7d2` (2026-12-07) — chore(root): add concurrently dev script to run server and client together
+- `86bd5fe` (2026-12-07) — docs(server): add backend README, VIVA_NOTES, and Postman collection
+- `36d7aa0` (2026-12-07) — feat(server): add Bengaluru hospitals, demo accounts, and live tokens seed script
+- `1ba558a` (2026-12-07) — feat(server): implement REST controllers, routes, validation, and Express entrypoint
+- `1fcce57` (2026-12-07) — feat(server): add Socket.io room broadcaster and rolling ETA queue helpers
+- `ded27f7` (2026-12-07) — feat(server): add JWT auth, RBAC, hospital scope, rate limit, and error middleware
+- `e4f2663` (2026-12-07) — feat(server): define User, Hospital, Department, and Token models with indexes
+- `4ccf360` (2026-12-07) — chore(server): scaffold Express server package, config, and utilities
+
+### Sheshadri S (`@Sheshadri4433`) — Scrum Master
+_Total commits: 13_
+
+- `9a3d27e` (2026-12-07) — fix(scrum): fix REPO_ROOT resolution in worklog.sh
+- `fd2d69f` (2026-12-07) — fix(scrum): ensure worklog.sh includes /usr/bin in PATH on Windows
+- `97c356f` (2026-12-07) — chore(scrum): add gh CLI automation script for QueueLess Board and PR
+- `9f65998` (2026-12-07) — docs: assemble FINAL_DOCUMENTATION.md with team, scrum, and pending links
+- `594ed2b` (2026-12-07) — fix(scrum): make worklog.sh compatible with POSIX sh and Git Bash
+- `cfc7196` (2026-12-07) — docs(scrum): add daily worklog with generated git commit ledger
+- `2bfd24b` (2026-12-07) — docs(scrum): add 1-page Scrum and Agile viva notes
+- `4f2e3d1` (2026-12-07) — docs(scrum): add 3-minute live demo script across all roles
+- `d5253a1` (2026-12-07) — docs(scrum): add sprint reviews, retrospectives, and Mermaid burndown
+- `c565049` (2026-12-07) — docs(scrum): add daily stand-up notes for Dec 5-8
+- `1d65f4c` (2026-12-07) — chore(scrum): add scripts/worklog.sh to regenerate git commit worklog
+- `64c290e` (2026-12-07) — docs(scrum): add sprint 0-3 plan with goals, owners, and DoD
+- `d7fd2d5` (2026-12-07) — docs(scrum): add prioritized product backlog with MoSCoW and story points
+
+### [Teammate — Pre-Dev] — Pre-Development Lead
+- _No commits recorded on current branch yet._
+
+### [Teammate — Tester] — QA & Testing / Deployer
+- _No commits recorded on current branch yet._
+
 <!-- AUTO-COMMITS:END -->
