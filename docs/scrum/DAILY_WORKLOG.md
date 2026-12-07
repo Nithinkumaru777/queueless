@@ -57,7 +57,7 @@
 <!-- AUTO-COMMITS:START -->
 ## Automated Commit Ledger (Generated via `scripts/worklog.sh`)
 
-> Last generated: 2026-12-07 13:28 IST from `git log HEAD --no-merges --author=...`
+> Last generated: 2026-12-07 13:37 IST from `git log HEAD --no-merges --author=...`
 
 ### Nithin Kumar (`@Nithinkumaru777`) — Front-End Lead
 _Total commits: 29_
@@ -105,8 +105,10 @@ _Total commits: 8_
 - `4ccf360` (2026-12-07) — chore(server): scaffold Express server package, config, and utilities
 
 ### Sheshadri S (`@Sheshadri4433`) — Scrum Master
-_Total commits: 17_
+_Total commits: 19_
 
+- `b8be47a` (2026-12-07) — chore(scrum): support project owner fallback and Review column in setup-github-board.sh
+- `5e7c6f9` (2026-12-07) — docs(scrum): update DAILY_WORKLOG with teammate handles and ledger
 - `986e85c` (2026-12-07) — docs(scrum): assign @PRAJWAL-GS77 (Pre-Dev) and @prajwalart (QA/Deploy)
 - `759ad52` (2026-12-07) — docs(scrum): final daily worklog ledger refresh
 - `3d52bb7` (2026-12-07) — docs(scrum): align daily worklog commit counts with git log
